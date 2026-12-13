@@ -1,0 +1,15 @@
+node_modules/
+miniprogram_npm/
+project.private.config.json
+config.js
+utils/cloud.local.js
+.env
+.env.*
+*.log
+.DS_Store
+.idea/
+.vscode/
+.workbuddy/
+backups/
+enc_*.txt
+.genie

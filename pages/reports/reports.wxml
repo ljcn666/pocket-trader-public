@@ -1,0 +1,38 @@
+<view class="page">
+    <back-bar label="返回首页" />
+    <view class="state-card" wx:if="{{authState === 'checking'}}">
+        <view class="spinner"></view>
+        <text class="state-title">正在加载</text>
+    </view>
+
+    <view class="card" wx:elif="{{authState === 'signed-out'}}">
+        <text class="card-title">登录后查看研判报告</text>
+        <login-panel bind:signedin="onSignedIn" />
+    </view>
+
+    <block wx:else>
+        <view class="card">
+            <text class="card-title">研判报告</text>
+            <text class="muted">所有 AI 分析自动归档到云端，点击可查看完整内容。</text>
+        </view>
+
+        <view class="state-card" wx:if="{{loading}}">
+            <text class="state-title">加载中…</text>
+        </view>
+
+        <view class="state-card" wx:elif="{{reports.length === 0}}">
+            <text class="state-title">暂无报告</text>
+            <text class="state-description">到各功能模块生成分析后，报告会自动出现在这里。</text>
+        </view>
+
+        <view class="list-item" wx:for="{{reports}}" wx:key="id" data-id="{{item.id}}" bindtap="openReport">
+            <view class="header-row">
+                <text class="badge badge-neutral">{{item.typeLabel}}</text>
+                <text class="list-item-meta">{{item.timeText}}</text>
+            </view>
+            <text class="list-item-title">{{item.title}}</text>
+            <text class="list-item-meta">{{item.summary || '点击查看完整分析'}}</text>
+            <button class="ghost-button danger" size="mini" data-id="{{item.id}}" catchtap="removeReport">删除</button>
+        </view>
+    </block>
+</view>

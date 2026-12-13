@@ -1,0 +1,494 @@
+<view class="page">
+    <back-bar label="返回首页" />
+    <view class="state-card" wx:if="{{authState === 'checking'}}">
+        <view class="spinner"></view>
+        <text class="state-title">正在加载</text>
+    </view>
+
+    <view class="card" wx:elif="{{authState === 'signed-out'}}">
+        <text class="card-title">登录后查看策略</text>
+        <login-panel bind:signedin="onSignedIn" />
+    </view>
+
+    <block wx:else>
+        <view class="card intro-card">
+            <view class="intro-head">
+                <text class="intro-icon">策</text>
+                <text class="card-title">今日操作策略</text>
+            </view>
+            <text class="muted">仅工作日生成，打开即看。早盘策略每交易日 09:00 自动产出；午盘突发由 AI 抓取 09:30–12:50 重点快讯，12:55 生成午盘策略。</text>
+            <view class="tab-row">
+                <text class="tab-item {{part === 'morning' ? 'active' : ''}}" data-part="morning" bindtap="setPart">早盘策略</text>
+                <text class="tab-item {{part === 'breaking' ? 'active' : ''}}" wx:if="{{isTradingDay}}" data-part="breaking" bindtap="setPart">盘中突发</text>
+                <text class="tab-item {{part === 'review' ? 'active' : ''}}" data-part="review" bindtap="setPart">策略复盘</text>
+            </view>
+        </view>
+
+        <!-- 早盘策略：云端自动生成，无需操作 -->
+        <block wx:if="{{part === 'morning'}}">
+            <view class="state-card" wx:if="{{morningLoading}}">
+                <text class="state-title">加载中…</text>
+            </view>
+
+            <view class="state-card error-state" wx:elif="{{morningError}}">
+                <text class="state-title">⚠ 早盘策略加载失败</text>
+                <text class="state-description">{{morningError}}</text>
+                <text class="state-description">请在微信右上角「···」→「打开调试」后重新进入。</text>
+            </view>
+
+            <view class="state-card" wx:elif="{{morningBlocks.length === 0}}">
+                <text class="state-title">暂无早盘策略</text>
+                <text class="state-description">工作日 09:00 自动生成，请稍后重新进入页面。周末与节假日不产出策略。</text>
+            </view>
+
+            <block wx:if="{{morningBlocks.length > 0}}">
+                <!-- 今日核心结论：定性金句 + 证据链 + 操作基调 + 逐板块仓位分配 + 三条纪律 -->
+                <view class="card verdict-card" wx:if="{{morningHighlights.verdict || morningHighlights.thesis}}">
+                    <view class="verdict-head">
+                        <text class="verdict-crown">✦</text>
+                        <text class="verdict-label">今日核心结论</text>
+                        <view class="stance-badge {{morningHighlights.stanceClass}}" wx:if="{{morningHighlights.stance}}">{{morningHighlights.stance}}</view>
+                        <text class="verdict-date" wx:if="{{morningUpdatedAt}}">{{morningUpdatedAt}}</text>
+                    </view>
+
+                    <!-- 定性金句：先定性：今天是"兑现日"，不是"启动日" -->
+                    <view class="thesis-hero" wx:if="{{morningHighlights.thesis}}">
+                        <text class="thesis-quote">“</text>
+                        <view class="thesis-body">
+                            <text wx:for="{{morningHighlights.thesisSegments}}" wx:for-item="seg" wx:key="k" class="{{seg.bold ? 'seg-bold' : ''}} {{seg.color ? 'seg-' + seg.color : ''}} {{seg.kind ? 'seg-' + seg.kind : ''}}">{{seg.text}}</text>
+                        </view>
+                    </view>
+                    <view class="verdict-body" wx:elif="{{morningHighlights.verdict}}">
+                        <text wx:for="{{morningHighlights.verdictSegments}}" wx:for-item="seg" wx:key="k" class="{{seg.bold ? 'seg-bold' : ''}} {{seg.color ? 'seg-' + seg.color : ''}} {{seg.kind ? 'seg-' + seg.kind : ''}}">{{seg.text}}</text>
+                    </view>
+
+                    <!-- 判断理由/证据链 -->
+                    <view class="reason-box" wx:if="{{morningHighlights.evidence || morningHighlights.reason}}">
+                        <view class="reason-label"><text class="reason-label-icon">◈</text>判断依据</view>
+                        <view class="reason-text">
+                            <text wx:if="{{morningHighlights.evidence}}" wx:for="{{morningHighlights.evidenceSegments}}" wx:for-item="seg" wx:key="k" class="{{seg.bold ? 'seg-bold' : ''}} {{seg.color ? 'seg-' + seg.color : ''}} {{seg.kind ? 'seg-' + seg.kind : ''}}">{{seg.text}}</text>
+                            <text wx:if="{{!morningHighlights.evidence}}" wx:for="{{morningHighlights.reasonSegments}}" wx:for-item="seg" wx:key="k" class="{{seg.bold ? 'seg-bold' : ''}} {{seg.color ? 'seg-' + seg.color : ''}} {{seg.kind ? 'seg-' + seg.kind : ''}}">{{seg.text}}</text>
+                        </view>
+                    </view>
+
+                    <!-- 操作基调 -->
+                    <view class="tone-box" wx:if="{{morningHighlights.tone}}">
+                        <view class="tone-label"><text class="tone-icon">▶</text>操作基调</view>
+                        <view class="tone-text">
+                            <text wx:for="{{morningHighlights.toneSegments}}" wx:for-item="seg" wx:key="k" class="{{seg.bold ? 'seg-bold' : ''}} {{seg.color ? 'seg-' + seg.color : ''}} {{seg.kind ? 'seg-' + seg.kind : ''}}">{{seg.text}}</text>
+                        </view>
+                    </view>
+
+                    <!-- 逐板块仓位分配 -->
+                    <view class="alloc-section" wx:if="{{morningAllocations.length > 0}}">
+                        <view class="alloc-head">
+                            <text class="alloc-title"><text class="alloc-title-icon">◫</text>仓位结构建议</text>
+                            <text class="alloc-total" wx:if="{{morningHighlights.totalPosition}}">总 {{morningHighlights.totalPosition}}</text>
+                        </view>
+                        <view class="alloc-list">
+                            <view class="alloc-row" wx:for="{{morningAllocations}}" wx:for-item="a" wx:key="name">
+                                <view class="alloc-name-wrap">
+                                    <text class="alloc-name">{{a.name}}</text>
+                                    <text class="alloc-note" wx:if="{{a.note}}">{{a.note}}</text>
+                                </view>
+                                <text class="alloc-amount {{a.name === '现金' ? 'alloc-cash' : ''}}">{{a.amount}}</text>
+                            </view>
+                        </view>
+                    </view>
+
+                    <!-- 今日纪律 -->
+                    <view class="discipline-section" wx:if="{{morningDisciplines.length > 0}}">
+                        <view class="discipline-title"><text class="discipline-title-icon">⚑</text>今日操作纪律</view>
+                        <view class="discipline-row" wx:for="{{morningDisciplines}}" wx:for-item="d" wx:key="text">
+                            <text class="discipline-index">{{index + 1}}</text>
+                            <view class="discipline-text">
+                                <text wx:for="{{d.segments}}" wx:for-item="seg" wx:key="k" class="{{seg.bold ? 'seg-bold' : ''}} {{seg.color ? 'seg-' + seg.color : ''}} {{seg.kind ? 'seg-' + seg.kind : ''}}">{{seg.text}}</text>
+                            </view>
+                        </view>
+                    </view>
+
+                    <!-- 关注方向 / 板块（兼容旧报告） -->
+                    <view class="dir-block" wx:if="{{morningHighlights.sectors.length > 0}}">
+                        <view class="dir-label"><text class="dir-label-icon">◎</text>早盘关注方向</view>
+                        <view class="sector-pills">
+                            <text class="sector-pill" wx:for="{{morningHighlights.sectors}}" wx:for-item="s" wx:key="name">{{s.short}}</text>
+                        </view>
+                    </view>
+                </view>
+
+                <!-- 分方向操作建议：动作徽章 + 编号触发条件 + 逻辑/风险 -->
+                <view class="card plans-card" wx:if="{{morningPlans.length > 0}}">
+                    <view class="plans-head">
+                        <text class="plans-title">分方向操作建议</text>
+                        <text class="plans-subtitle">按优先级排序 · 条件化执行</text>
+                    </view>
+                    <view class="plan-item" wx:for="{{morningPlans}}" wx:for-item="p" wx:key="direction">
+                        <view class="plan-top">
+                            <view class="plan-dir-wrap">
+                                <text class="plan-direction">{{p.direction}}</text>
+                                <text class="plan-stocks" wx:if="{{p.stocks}}">{{p.stocks}}</text>
+                            </view>
+                            <text class="plan-action {{p.actionClass}}">{{p.action}}</text>
+                        </view>
+                        <view class="plan-steps">
+                            <view class="plan-step" wx:for="{{p.steps}}" wx:for-item="step" wx:for-index="si" wx:key="k">
+                                <text class="plan-step-num">{{si + 1}}</text>
+                                <view class="plan-step-text"><text wx:for="{{step.segments}}" wx:for-item="seg" wx:key="k" class="{{seg.bold ? 'seg-bold' : ''}} {{seg.color ? 'seg-' + seg.color : ''}} {{seg.kind ? 'seg-' + seg.kind : ''}}">{{seg.text}}</text></view>
+                            </view>
+                        </view>
+                        <view class="plan-analysis">
+                            <view class="plan-logic" wx:if="{{p.logic}}"><text class="analysis-tag tag-logic">逻辑</text><text class="analysis-text"><text wx:for="{{p.logicSegments}}" wx:for-item="seg" wx:key="k" class="{{seg.bold ? 'seg-bold' : ''}} {{seg.color ? 'seg-' + seg.color : ''}} {{seg.kind ? 'seg-' + seg.kind : ''}}">{{seg.text}}</text></text></view>
+                            <view class="plan-risk" wx:if="{{p.risk}}"><text class="analysis-tag tag-risk">风险</text><text class="analysis-text"><text wx:for="{{p.riskSegments}}" wx:for-item="seg" wx:key="k" class="{{seg.bold ? 'seg-bold' : ''}} {{seg.color ? 'seg-' + seg.color : ''}} {{seg.kind ? 'seg-' + seg.kind : ''}}">{{seg.text}}</text></text></view>
+                        </view>
+                    </view>
+                </view>
+
+                <!-- 报告正文 -->
+                <view class="card report-card">
+                    <view class="report-title-row">
+                        <text class="section-title">{{morningTitle}}</text>
+                    </view>
+
+                    <!-- 生成口径说明：默认折叠，需要时展开 -->
+                    <view class="meta-fold" wx:if="{{morningMeta.length > 0}}">
+                        <view class="meta-fold-head" data-key="morning" bindtap="toggleMeta">
+                            <text class="meta-fold-label">本期生成口径与说明</text>
+                            <text class="meta-fold-arrow {{morningMetaOpen ? 'open' : ''}}">▾</text>
+                        </view>
+                        <view class="meta-fold-body" wx:if="{{morningMetaOpen}}">
+                            <view class="meta-line" wx:for="{{morningMeta}}" wx:key="k">
+                                <text wx:for="{{item.segments}}" wx:for-item="seg" wx:key="k" class="{{seg.bold ? 'meta-key' : 'meta-value'}}">{{seg.text}}</text>
+                            </view>
+                        </view>
+                    </view>
+
+                    <block wx:for="{{morningBlocks}}" wx:key="k">
+                        <view class="block-divider" wx:if="{{item.type === 'divider'}}"></view>
+                        <view class="block-h2" wx:elif="{{item.type === 'h2'}}">
+                            <text class="block-h2-bar"></text>
+                            <text class="block-h2-text">{{item.text}}</text>
+                        </view>
+                        <view class="block-h3" wx:elif="{{item.type === 'h3'}}">
+                            <text class="block-h3-dot"></text>
+                            <text class="block-h3-text">{{item.text}}</text>
+                        </view>
+                        <view class="block-p" wx:elif="{{item.type === 'p'}}">
+                            <text wx:for="{{item.segments}}" wx:for-item="seg" wx:key="k" class="{{seg.bold ? 'seg-bold' : ''}} {{seg.color ? 'seg-' + seg.color : ''}} {{seg.kind ? 'seg-' + seg.kind : ''}}">{{seg.text}}</text>
+                        </view>
+                        <view class="block-li" wx:elif="{{item.type === 'li'}}">
+                            <text class="li-bullet">•</text>
+                            <view class="li-content">
+                                <text wx:for="{{item.segments}}" wx:for-item="seg" wx:key="k" class="{{seg.bold ? 'seg-bold' : ''}} {{seg.color ? 'seg-' + seg.color : ''}} {{seg.kind ? 'seg-' + seg.kind : ''}}">{{seg.text}}</text>
+                            </view>
+                        </view>
+                        <view class="block-table" wx:elif="{{item.type === 'table'}}">
+                            <view class="table-row table-head">
+                                <view class="table-cell" wx:for="{{item.headers}}" wx:for-item="cell" wx:for-index="hi" wx:key="k" style="width:{{item.widths[hi]}}%">
+                                    <text wx:for="{{cell.segments}}" wx:for-item="seg" wx:key="k" class="{{seg.bold ? 'seg-bold' : ''}} {{seg.color ? 'seg-' + seg.color : ''}} {{seg.kind ? 'seg-' + seg.kind : ''}}">{{seg.text}}</text>
+                                </view>
+                            </view>
+                            <view class="table-row {{ri % 2 === 1 ? 'table-zebra' : ''}}" wx:for="{{item.rows}}" wx:for-item="row" wx:for-index="ri" wx:key="k">
+                                <view class="table-cell {{cell.isAction ? 'table-cell-action' : ''}} {{cell.isDirection ? 'table-cell-direction' : ''}}" wx:for="{{row.cells}}" wx:for-item="cell" wx:for-index="ci" wx:key="k" style="width:{{item.widths[ci]}}%">
+                                    <block wx:if="{{cell.isDirection}}">
+                                        <view class="dir-line {{line.kind === 'name' ? 'dir-name' : 'dir-stocks'}}" wx:for="{{cell.dirLines}}" wx:for-item="line" wx:key="k">{{line.text}}</view>
+                                    </block>
+                                    <block wx:else>
+                                        <text wx:for="{{cell.segments}}" wx:for-item="seg" wx:key="k" class="{{seg.bold ? 'seg-bold' : ''}} {{seg.color ? 'seg-' + seg.color : ''}} {{seg.kind ? 'seg-' + seg.kind : ''}}">{{seg.text}}</text>
+                                    </block>
+                                </view>
+                            </view>
+                        </view>
+                    </block>
+
+                    <view class="source-row" wx:if="{{morningSource}}">
+                        <text class="source-icon">◈</text>
+                        <text class="source-text">数据来源：{{morningSource}}</text>
+                    </view>
+                    <text class="disclaimer">本内容由 AI 生成，仅供个人研究参考，不构成投资建议。</text>
+                    <button class="secondary-button" bindtap="goReports">查看全部报告</button>
+                </view>
+            </block>
+        </block>
+
+        <!-- 策略复盘：收盘后自动生成，回看当日早盘策略方向建议的命中情况 -->
+        <block wx:elif="{{part === 'review'}}">
+            <view class="state-card" wx:if="{{reviewLoading}}">
+                <text class="state-title">加载中…</text>
+            </view>
+
+            <view class="state-card error-state" wx:elif="{{reviewError}}">
+                <text class="state-title">⚠ 复盘数据加载失败</text>
+                <text class="state-description">{{reviewError}}</text>
+            </view>
+
+            <view class="state-card" wx:elif="{{reviewItems.length === 0}}">
+                <text class="state-title">暂无复盘数据</text>
+                <text class="state-description">每个交易日收盘后（约16:30）自动生成当日策略复盘，回看早盘方向建议的命中情况。首份复盘生成后下拉刷新即可查看。</text>
+            </view>
+
+            <block wx:if="{{reviewItems.length > 0}}">
+                <!-- 命中率总览 -->
+                <view class="card review-overview">
+                    <view class="review-overview-head">
+                        <view class="review-score">
+                            <text class="review-score-num">{{reviewHitRate}}</text>
+                            <text class="review-score-label">{{reviewHitRateLabel}}</text>
+                            <view class="review-progress" wx:if="{{reviewHitRate}}"><view class="review-progress-fill" style="width: {{reviewHitRate}}"></view></view>
+                            <text class="review-score-sub" wx:if="{{reviewHasProxy}}">严格 {{reviewStrictRate}} · 含代理 {{reviewInclusiveRate}}</text>
+                        </view>
+                        <view class="review-overview-meta">
+                            <text class="review-date">{{reviewDate}}</text>
+                            <view class="review-stance {{reviewStanceClass}}" wx:if="{{reviewStance}}">{{reviewStance}}</view>
+                            <view class="review-parse-level" wx:if="{{reviewParseLevel}}">证据级别 {{reviewParseLevel}}</view>
+                        </view>
+                    </view>
+                    <view class="review-count-bar">
+                        <view class="review-count-item"><text class="review-count-dot hit"></text><text>命中 {{reviewCounts.hit}}</text></view>
+                        <view class="review-count-item"><text class="review-count-dot partial"></text><text>部分 {{reviewCounts.partial}}</text></view>
+                        <view class="review-count-item"><text class="review-count-dot miss"></text><text>未中 {{reviewCounts.miss}}</text></view>
+                        <view class="review-count-item" wx:if="{{reviewCounts.proxy > 0}}"><text class="review-count-dot proxy"></text><text>代理 {{reviewCounts.proxy}}</text></view>
+                        <view class="review-count-item"><text class="review-count-dot unverified"></text><text>待验证 {{reviewCounts.unverified}}</text></view>
+                    </view>
+                    <view class="review-market" wx:if="{{reviewMarket}}">{{reviewMarket}}</view>
+                    <view class="review-degrade-note" wx:if="{{reviewDegradeNote}}"><text class="review-degrade-tag">降级说明</text><text>{{reviewDegradeNote}}</text></view>
+                    <view class="review-degrade-note" wx:if="{{reviewFailReasons.length > 0}}"><text class="review-degrade-tag">失败原因</text><text>{{reviewFailReasons.join('；')}}</text></view>
+                </view>
+
+                <!-- 逐方向复盘 -->
+                <view class="card review-section-card">
+                    <view class="review-section-head"><text class="section-title">逐方向复盘</text></view>
+                    <view class="review-item {{rv.verdictClass}}" wx:for="{{reviewItems}}" wx:for-item="rv" wx:key="direction">
+                        <view class="review-item-head">
+                            <text class="review-direction">{{rv.direction}}</text>
+                            <text class="review-action">{{rv.action}}</text>
+                            <text class="review-evidence" wx:if="{{rv.evidence}}">{{rv.evidence}}级{{rv.proxyType ? ' · ' + rv.proxyType : ''}}</text>
+                            <text class="review-verdict {{rv.verdictClass}}">{{rv.verdict}}</text>
+                        </view>
+                        <view class="review-stocks" wx:if="{{rv.stocks}}">{{rv.stocks}}</view>
+                        <view class="review-line" wx:if="{{rv.basis}}"><text class="review-line-tag">依据</text><text class="review-line-text">{{rv.basis}}</text></view>
+                        <view class="review-line comment-line" wx:if="{{rv.comment}}"><text class="review-line-tag comment">点评</text><text class="review-line-text">{{rv.comment}}</text></view>
+                        <view class="review-line fail-line" wx:if="{{rv.failReason}}"><text class="review-line-tag fail">原因</text><text class="review-line-text">{{rv.failReason}}</text></view>
+                    </view>
+                </view>
+
+                <!-- 经验总结等正文（去重后） -->
+                <view class="card report-card" wx:if="{{reviewBlocks.length > 0}}">
+                    <block wx:for="{{reviewBlocks}}" wx:key="k">
+                        <view class="block-divider" wx:if="{{item.type === 'divider'}}"></view>
+                        <view class="block-h2" wx:elif="{{item.type === 'h2'}}">
+                            <text class="block-h2-bar"></text>
+                            <text class="block-h2-text">{{item.text}}</text>
+                        </view>
+                        <view class="block-h3" wx:elif="{{item.type === 'h3'}}">
+                            <text class="block-h3-dot"></text>
+                            <text class="block-h3-text">{{item.text}}</text>
+                        </view>
+                        <view class="block-p" wx:elif="{{item.type === 'p'}}">
+                            <text wx:for="{{item.segments}}" wx:for-item="seg" wx:key="k" class="{{seg.bold ? 'seg-bold' : ''}} {{seg.color ? 'seg-' + seg.color : ''}} {{seg.kind ? 'seg-' + seg.kind : ''}}">{{seg.text}}</text>
+                        </view>
+                        <view class="block-li" wx:elif="{{item.type === 'li'}}">
+                            <text class="li-bullet">•</text>
+                            <view class="li-content">
+                                <text wx:for="{{item.segments}}" wx:for-item="seg" wx:key="k" class="{{seg.bold ? 'seg-bold' : ''}} {{seg.color ? 'seg-' + seg.color : ''}} {{seg.kind ? 'seg-' + seg.kind : ''}}">{{seg.text}}</text>
+                            </view>
+                        </view>
+                    </block>
+                </view>
+
+                <view class="source-row" wx:if="{{reviewDate}}">
+                    <text class="source-icon">◈</text>
+                    <text class="source-text">复盘日期：{{reviewDate}} · 更新 {{reviewUpdatedAt}}</text>
+                </view>
+                <text class="disclaimer">本内容由 AI 生成，仅供个人研究参考，不构成投资建议。</text>
+                <button class="secondary-button" bindtap="goReports">查看全部报告</button>
+            </block>
+        </block>
+
+        <!-- 盘中突发：09:30–12:50 自动抓取的消息 + 12:55 生成的午盘策略，全程只读 -->
+        <block wx:else>
+            <view class="state-card" wx:if="{{middayLoading}}">
+                <text class="state-title">正在获取午盘数据…</text>
+            </view>
+
+            <view class="state-card error-state" wx:elif="{{middayError}}">
+                <text class="state-title">⚠ 午盘数据加载失败</text>
+                <text class="state-description">{{middayError}}</text>
+                <text class="state-description">请在微信右上角「···」→「打开调试」后重新进入。</text>
+            </view>
+
+            <view class="state-card" wx:elif="{{middayNews.length === 0 && middayBlocks.length === 0}}">
+                <text class="state-title">暂无午盘数据</text>
+                <text class="state-description">每个交易日 12:55 自动抓取 09:30–12:50 的重点突发消息并生成午盘策略，届时下拉刷新即可查看。周末与节假日不产出。</text>
+            </view>
+
+            <block wx:if="{{middayNews.length > 0}}">
+                <view class="midday-head">
+                    <text class="section-title">盘中重点消息（09:30–12:50）</text>
+                    <text class="muted" wx:if="{{middayTradeDate}}">{{middayTradeDate}}</text>
+                </view>
+                <view class="card news-card" wx:for="{{middayNews}}" wx:key="index">
+                    <view class="news-top">
+                        <text class="sentiment-tag {{item.sentimentClass}}">{{item.sentiment}}</text>
+                        <view class="sector-chip" wx:if="{{item.sector}}">
+                            <text class="sector-chip-icon">◈</text>
+                            <text class="sector-chip-text">{{item.sector}}</text>
+                        </view>
+                        <text class="impact-stars">{{item.impactStars}}</text>
+                    </view>
+                    <text class="news-event">{{item.event}}</text>
+                    <view class="reason-box">
+                        <text class="reason-label">影响分析</text>
+                        <text class="reason-text">{{item.reason}}</text>
+                    </view>
+                    <text class="list-item-meta">{{item.source}} · {{item.sourceTime}}</text>
+                </view>
+            </block>
+
+            <block wx:if="{{middayBlocks.length > 0}}">
+                <view class="card verdict-card" wx:if="{{middayHighlights.verdict || middayHighlights.thesis}}">
+                    <view class="verdict-head">
+                        <text class="verdict-crown">✦</text>
+                        <text class="verdict-label">午盘核心结论</text>
+                        <view class="stance-badge {{middayHighlights.stanceClass}}" wx:if="{{middayHighlights.stance}}">{{middayHighlights.stance}}</view>
+                        <text class="verdict-date" wx:if="{{middayUpdatedAt}}">{{middayUpdatedAt}}</text>
+                    </view>
+                    <view class="thesis-hero" wx:if="{{middayHighlights.thesis}}">
+                        <text class="thesis-quote">“</text>
+                        <view class="thesis-body">
+                            <text wx:for="{{middayHighlights.thesisSegments}}" wx:for-item="seg" wx:key="k" class="{{seg.bold ? 'seg-bold' : ''}} {{seg.color ? 'seg-' + seg.color : ''}} {{seg.kind ? 'seg-' + seg.kind : ''}}">{{seg.text}}</text>
+                        </view>
+                    </view>
+                    <view class="verdict-body" wx:elif="{{middayHighlights.verdict}}">
+                        <text wx:for="{{middayHighlights.verdictSegments}}" wx:for-item="seg" wx:key="k" class="{{seg.bold ? 'seg-bold' : ''}} {{seg.color ? 'seg-' + seg.color : ''}} {{seg.kind ? 'seg-' + seg.kind : ''}}">{{seg.text}}</text>
+                    </view>
+                    <view class="reason-box" wx:if="{{middayHighlights.evidence || middayHighlights.reason}}">
+                        <view class="reason-label"><text class="reason-label-icon">◈</text>判断依据</view>
+                        <view class="reason-text">
+                            <text wx:if="{{middayHighlights.evidence}}" wx:for="{{middayHighlights.evidenceSegments}}" wx:for-item="seg" wx:key="k" class="{{seg.bold ? 'seg-bold' : ''}} {{seg.color ? 'seg-' + seg.color : ''}} {{seg.kind ? 'seg-' + seg.kind : ''}}">{{seg.text}}</text>
+                            <text wx:if="{{!middayHighlights.evidence}}" wx:for="{{middayHighlights.reasonSegments}}" wx:for-item="seg" wx:key="k" class="{{seg.bold ? 'seg-bold' : ''}} {{seg.color ? 'seg-' + seg.color : ''}} {{seg.kind ? 'seg-' + seg.kind : ''}}">{{seg.text}}</text>
+                        </view>
+                    </view>
+                    <view class="tone-box" wx:if="{{middayHighlights.tone}}">
+                        <view class="tone-label"><text class="tone-icon">▶</text>操作基调</view>
+                        <view class="tone-text">
+                            <text wx:for="{{middayHighlights.toneSegments}}" wx:for-item="seg" wx:key="k" class="{{seg.bold ? 'seg-bold' : ''}} {{seg.color ? 'seg-' + seg.color : ''}} {{seg.kind ? 'seg-' + seg.kind : ''}}">{{seg.text}}</text>
+                        </view>
+                    </view>
+                    <view class="alloc-section" wx:if="{{middayAllocations.length > 0}}">
+                        <view class="alloc-head">
+                            <text class="alloc-title"><text class="alloc-title-icon">◫</text>仓位结构建议</text>
+                            <text class="alloc-total" wx:if="{{middayHighlights.totalPosition}}">总 {{middayHighlights.totalPosition}}</text>
+                        </view>
+                        <view class="alloc-list">
+                            <view class="alloc-row" wx:for="{{middayAllocations}}" wx:for-item="a" wx:key="name">
+                                <view class="alloc-name-wrap">
+                                    <text class="alloc-name">{{a.name}}</text>
+                                    <text class="alloc-note" wx:if="{{a.note}}">{{a.note}}</text>
+                                </view>
+                                <text class="alloc-amount {{a.name === '现金' ? 'alloc-cash' : ''}}">{{a.amount}}</text>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="discipline-section" wx:if="{{middayDisciplines.length > 0}}">
+                        <view class="discipline-title"><text class="discipline-title-icon">⚑</text>操作纪律</view>
+                        <view class="discipline-row" wx:for="{{middayDisciplines}}" wx:for-item="d" wx:key="text">
+                            <text class="discipline-index">{{index + 1}}</text>
+                            <view class="discipline-text">
+                                <text wx:for="{{d.segments}}" wx:for-item="seg" wx:key="k" class="{{seg.bold ? 'seg-bold' : ''}} {{seg.color ? 'seg-' + seg.color : ''}} {{seg.kind ? 'seg-' + seg.kind : ''}}">{{seg.text}}</text>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+
+                <view class="card plans-card" wx:if="{{middayPlans.length > 0}}">
+                    <view class="plans-head">
+                        <text class="plans-title">下午分方向操作建议</text>
+                        <text class="plans-subtitle">按优先级排序 · 条件化执行</text>
+                    </view>
+                    <view class="plan-item" wx:for="{{middayPlans}}" wx:for-item="p" wx:key="direction">
+                        <view class="plan-top">
+                            <view class="plan-dir-wrap">
+                                <text class="plan-direction">{{p.direction}}</text>
+                                <text class="plan-stocks" wx:if="{{p.stocks}}">{{p.stocks}}</text>
+                            </view>
+                            <text class="plan-action {{p.actionClass}}">{{p.action}}</text>
+                        </view>
+                        <view class="plan-steps">
+                            <view class="plan-step" wx:for="{{p.steps}}" wx:for-item="step" wx:for-index="si" wx:key="k">
+                                <text class="plan-step-num">{{si + 1}}</text>
+                                <view class="plan-step-text"><text wx:for="{{step.segments}}" wx:for-item="seg" wx:key="k" class="{{seg.bold ? 'seg-bold' : ''}} {{seg.color ? 'seg-' + seg.color : ''}} {{seg.kind ? 'seg-' + seg.kind : ''}}">{{seg.text}}</text></view>
+                            </view>
+                        </view>
+                        <view class="plan-analysis">
+                            <view class="plan-logic" wx:if="{{p.logic}}"><text class="analysis-tag tag-logic">逻辑</text><text class="analysis-text"><text wx:for="{{p.logicSegments}}" wx:for-item="seg" wx:key="k" class="{{seg.bold ? 'seg-bold' : ''}} {{seg.color ? 'seg-' + seg.color : ''}} {{seg.kind ? 'seg-' + seg.kind : ''}}">{{seg.text}}</text></text></view>
+                            <view class="plan-risk" wx:if="{{p.risk}}"><text class="analysis-tag tag-risk">风险</text><text class="analysis-text"><text wx:for="{{p.riskSegments}}" wx:for-item="seg" wx:key="k" class="{{seg.bold ? 'seg-bold' : ''}} {{seg.color ? 'seg-' + seg.color : ''}} {{seg.kind ? 'seg-' + seg.kind : ''}}">{{seg.text}}</text></text></view>
+                        </view>
+                    </view>
+                </view>
+
+                <view class="card report-card">
+                    <view class="report-title-row">
+                        <text class="section-title">{{middayTitle}}</text>
+                    </view>
+
+                    <view class="meta-fold" wx:if="{{middayMeta.length > 0}}">
+                        <view class="meta-fold-head" data-key="midday" bindtap="toggleMeta">
+                            <text class="meta-fold-label">本期生成口径与说明</text>
+                            <text class="meta-fold-arrow {{middayMetaOpen ? 'open' : ''}}">▾</text>
+                        </view>
+                        <view class="meta-fold-body" wx:if="{{middayMetaOpen}}">
+                            <view class="meta-line" wx:for="{{middayMeta}}" wx:key="k">
+                                <text wx:for="{{item.segments}}" wx:for-item="seg" wx:key="k" class="{{seg.bold ? 'meta-key' : 'meta-value'}}">{{seg.text}}</text>
+                            </view>
+                        </view>
+                    </view>
+
+                    <block wx:for="{{middayBlocks}}" wx:key="k">
+                        <view class="block-divider" wx:if="{{item.type === 'divider'}}"></view>
+                        <view class="block-h2" wx:elif="{{item.type === 'h2'}}">
+                            <text class="block-h2-bar"></text>
+                            <text class="block-h2-text">{{item.text}}</text>
+                        </view>
+                        <view class="block-h3" wx:elif="{{item.type === 'h3'}}">
+                            <text class="block-h3-dot"></text>
+                            <text class="block-h3-text">{{item.text}}</text>
+                        </view>
+                        <view class="block-p" wx:elif="{{item.type === 'p'}}">
+                            <text wx:for="{{item.segments}}" wx:for-item="seg" wx:key="k" class="{{seg.bold ? 'seg-bold' : ''}} {{seg.color ? 'seg-' + seg.color : ''}} {{seg.kind ? 'seg-' + seg.kind : ''}}">{{seg.text}}</text>
+                        </view>
+                        <view class="block-li" wx:elif="{{item.type === 'li'}}">
+                            <text class="li-bullet">•</text>
+                            <view class="li-content">
+                                <text wx:for="{{item.segments}}" wx:for-item="seg" wx:key="k" class="{{seg.bold ? 'seg-bold' : ''}} {{seg.color ? 'seg-' + seg.color : ''}} {{seg.kind ? 'seg-' + seg.kind : ''}}">{{seg.text}}</text>
+                            </view>
+                        </view>
+                        <view class="block-table" wx:elif="{{item.type === 'table'}}">
+                            <view class="table-row table-head">
+                                <view class="table-cell" wx:for="{{item.headers}}" wx:for-item="cell" wx:for-index="hi" wx:key="k" style="width:{{item.widths[hi]}}%">
+                                    <text wx:for="{{cell.segments}}" wx:for-item="seg" wx:key="k" class="{{seg.bold ? 'seg-bold' : ''}} {{seg.color ? 'seg-' + seg.color : ''}} {{seg.kind ? 'seg-' + seg.kind : ''}}">{{seg.text}}</text>
+                                </view>
+                            </view>
+                            <view class="table-row {{ri % 2 === 1 ? 'table-zebra' : ''}}" wx:for="{{item.rows}}" wx:for-item="row" wx:for-index="ri" wx:key="k">
+                                <view class="table-cell {{cell.isAction ? 'table-cell-action' : ''}} {{cell.isDirection ? 'table-cell-direction' : ''}}" wx:for="{{row.cells}}" wx:for-item="cell" wx:for-index="ci" wx:key="k" style="width:{{item.widths[ci]}}%">
+                                    <block wx:if="{{cell.isDirection}}">
+                                        <view class="dir-line {{line.kind === 'name' ? 'dir-name' : 'dir-stocks'}}" wx:for="{{cell.dirLines}}" wx:for-item="line" wx:key="k">{{line.text}}</view>
+                                    </block>
+                                    <block wx:else>
+                                        <text wx:for="{{cell.segments}}" wx:for-item="seg" wx:key="k" class="{{seg.bold ? 'seg-bold' : ''}} {{seg.color ? 'seg-' + seg.color : ''}} {{seg.kind ? 'seg-' + seg.kind : ''}}">{{seg.text}}</text>
+                                    </block>
+                                </view>
+                            </view>
+                        </view>
+                    </block>
+
+                    <view class="source-row" wx:if="{{middaySource}}">
+                        <text class="source-icon">◈</text>
+                        <text class="source-text">数据来源：{{middaySource}}</text>
+                    </view>
+                    <text class="disclaimer">本内容由 AI 生成，仅供个人研究参考，不构成投资建议。</text>
+                    <button class="secondary-button" bindtap="goReports">查看全部报告</button>
+                </view>
+            </block>
+        </block>
+    </block>
+</view>

@@ -1,0 +1,4 @@
+<view class="back-bar" bindtap="onBack" hover-class="back-bar-hover">
+    <text class="back-arrow">‹</text>
+    <text class="back-text">{{label}}</text>
+</view>

@@ -1,0 +1,96 @@
+<view class="login-shell">
+    <!-- 第一步：选择登录方式 -->
+    <view class="choose-view" wx:if="{{step === 'choose'}}">
+        <view class="choose-head">
+            <view class="choose-icon">🔐</view>
+            <text class="choose-title">登录后开始使用</text>
+            <text class="choose-sub">持仓与分析报告保存在云端，登录后可在任意设备查看。</text>
+        </view>
+
+        <view class="method-card method-wechat" bindtap="chooseWechat">
+            <view class="method-icon wechat-icon">💬</view>
+            <view class="method-main">
+                <text class="method-title">微信一键登录</text>
+                <text class="method-desc">在微信内打开，无需验证码</text>
+            </view>
+            <text class="method-arrow">›</text>
+        </view>
+
+        <view class="method-card method-email" bindtap="chooseEmail">
+            <view class="method-icon email-icon">✉️</view>
+            <view class="method-main">
+                <text class="method-title">邮箱验证码登录</text>
+                <text class="method-desc">预览环境或微信登录未开通时使用</text>
+            </view>
+            <text class="method-arrow">›</text>
+        </view>
+    </view>
+
+    <!-- 第二步 A：微信登录 -->
+    <view class="sub-view" wx:elif="{{step === 'wechat'}}">
+        <view class="sub-head">
+            <view class="back-button" bindtap="backToChoose"><text class="back-arrow">‹</text></view>
+            <text class="sub-title">微信登录</text>
+        </view>
+
+        <view class="sub-illustration wechat-illu">💬</view>
+        <text class="sub-lead">微信一键登录</text>
+        <text class="sub-hint">在微信内打开小程序后点击下方按钮，无需验证码即可登录。</text>
+
+        <button
+            class="primary-button btn-wechat"
+            loading="{{wechatLogging}}"
+            disabled="{{wechatLogging}}"
+            bindtap="onWechatLogin"
+        >微信一键登录</button>
+
+        <text class="notice">预览环境无法完成微信登录，请返回选择邮箱验证码登录。</text>
+        <text class="login-tip" wx:if="{{tip}}">{{tip}}</text>
+        <text class="login-error" wx:if="{{error}}">{{error}}</text>
+    </view>
+
+    <!-- 第二步 B：邮箱登录 -->
+    <view class="sub-view" wx:else>
+        <view class="sub-head">
+            <view class="back-button" bindtap="backToChoose"><text class="back-arrow">‹</text></view>
+            <text class="sub-title">邮箱登录</text>
+        </view>
+
+        <text class="sub-lead email-lead">邮箱验证码登录</text>
+        <text class="sub-hint">输入邮箱获取验证码，完成登录或注册。</text>
+
+        <input
+            class="login-input"
+            type="text"
+            placeholder="请输入邮箱"
+            placeholder-class="login-placeholder"
+            value="{{email}}"
+            bindinput="onEmailInput"
+        />
+
+        <view class="login-row">
+            <input
+                class="login-input login-code"
+                placeholder="请输入验证码"
+                placeholder-class="login-placeholder"
+                value="{{code}}"
+                bindinput="onCodeInput"
+                bindconfirm="submit"
+            />
+            <view
+                class="login-send {{sending || countdown > 0 ? 'login-send-disabled' : ''}}"
+                bindtap="sendCode"
+            >{{countdown > 0 ? countdown + ' 秒后重发' : (sending ? '发送中' : '获取验证码')}}</view>
+        </view>
+
+        <button
+            class="primary-button btn-email"
+            loading="{{submitting}}"
+            disabled="{{submitting}}"
+            bindtap="submit"
+        >登录 / 注册</button>
+
+        <text class="login-tip" wx:if="{{tip}}">{{tip}}</text>
+        <text class="login-error" wx:if="{{error}}">{{error}}</text>
+    </view>
+</view>

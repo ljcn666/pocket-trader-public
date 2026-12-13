@@ -1,0 +1,113 @@
+<view class="page">
+    <back-bar label="返回首页" />
+    <view class="state-card" wx:if="{{authState === 'checking'}}">
+        <view class="spinner"></view>
+        <text class="state-title">正在加载</text>
+    </view>
+
+    <view class="card" wx:elif="{{authState === 'signed-out'}}">
+        <text class="card-title">登录后查看消息面</text>
+        <login-panel bind:signedin="onSignedIn" />
+    </view>
+
+    <block wx:else>
+        <view class="card">
+            <view class="header-row">
+                <text class="card-title">消息推送</text>
+                <text class="muted" wx:if="{{updatedAt}}">更新于 {{updatedAt}}</text>
+            </view>
+            <text class="muted">快讯由云端定时自动抓取，已解析为利好/利空、影响分、受影响板块与关注理由，无需手动导入。</text>
+        </view>
+
+        <view class="filter-bar">
+            <view class="filter-tabs">
+                <text class="filter-item {{filter === 'all' ? 'active' : ''}}" data-filter="all" bindtap="setFilter">全部</text>
+                <text class="filter-item {{filter === 'good' ? 'active' : ''}}" data-filter="good" bindtap="setFilter">利好</text>
+                <text class="filter-item {{filter === 'bad' ? 'active' : ''}}" data-filter="bad" bindtap="setFilter">利空</text>
+            </view>
+            <view class="sort-btn" bindtap="openSort" hover-class="sort-btn-hover">
+                <text class="sort-icon">⇅</text>
+                <text class="sort-label">{{sortBy === 'score' ? '评分' : '时间'}}</text>
+            </view>
+        </view>
+
+        <view class="state-card" wx:if="{{listLoading}}">
+            <text class="state-title">加载中…</text>
+        </view>
+
+        <view class="state-card error-state" wx:elif="{{error}}">
+            <text class="state-title">⚠ 数据加载失败</text>
+            <text class="state-description">{{error}}</text>
+            <text class="state-description">请在微信右上角「···」→「打开调试」后重新进入。</text>
+        </view>
+
+        <view class="state-card" wx:elif="{{visibleList.length === 0}}">
+            <text class="state-title">暂无消息</text>
+            <text class="state-description">云端采集任务尚未写入数据，请稍后重新进入页面。</text>
+            <button class="diagnose-btn" size="mini" bindtap="runDiagnose" disabled="{{diagnosing}}">{{diagnosing ? '检测中…' : '一键诊断'}}</button>
+        </view>
+
+        <view class="diagnose-panel" wx:if="{{diagnoseLines.length > 0}}">
+            <text class="diagnose-title">诊断结果（请截图发我）</text>
+            <text class="diagnose-line" wx:for="{{diagnoseLines}}" wx:key="*this">{{item}}</text>
+        </view>
+
+        <view class="news-card" wx:for="{{visibleList}}" wx:key="id" data-id="{{item.id}}" bindtap="openDetail" hover-class="news-card-hover">
+            <!-- 头部：时间 + 标题 + 性质标签 + 影响分 -->
+            <view class="news-head">
+                <view class="news-head-main">
+                    <text class="news-time">{{item.source_time || '时间未标注'}}</text>
+                    <view class="news-title"><text wx:for="{{item.titleSegments}}" wx:for-item="seg" wx:for-index="segIdx" wx:key="k" class="{{seg.bold ? 'bold' : ''}}">{{seg.text}}</text></view>
+                </view>
+                <view class="news-head-side">
+                    <text class="badge {{item.sentimentClass}}">{{item.sentiment}}</text>
+                    <text class="score-num">{{item.impact_score}}</text>
+                </view>
+            </view>
+
+            <!-- 板块标签行 -->
+            <view class="sector-row" wx:if="{{item.sectorList.length > 0}}">
+                <view class="sector-pill" wx:for="{{item.sectorList}}" wx:for-item="s" wx:for-index="sIdx" wx:key="k" style="background:{{s.bg}};color:{{s.color}}">
+                    <text class="sector-dot" style="background:{{s.color}}"></text>
+                    <text>{{s.name}}</text>
+                </view>
+            </view>
+
+            <!-- 内容段 -->
+            <view class="news-section" wx:if="{{item.eventSegments.length > 0}}">
+                <text class="section-tag">内容</text>
+                <view class="section-body"><text wx:for="{{item.eventSegments}}" wx:for-item="seg" wx:for-index="segIdx" wx:key="k" class="{{seg.bold ? 'bold' : ''}}">{{seg.text}}</text></view>
+            </view>
+
+            <!-- 关注原因段 -->
+            <view class="news-section reason" wx:if="{{item.reasonSegments.length > 0}}">
+                <text class="section-tag">关注原因</text>
+                <view class="section-body"><text wx:for="{{item.reasonSegments}}" wx:for-item="seg" wx:for-index="segIdx" wx:key="k" class="{{seg.bold ? 'bold' : ''}}">{{seg.text}}</text></view>
+            </view>
+
+            <!-- 信源行 -->
+            <view class="news-foot">
+                <text class="news-source">{{item.source || '来源未标注'}}</text>
+                <text class="detail-hint">查看详情 ›</text>
+            </view>
+        </view>
+
+        <text class="disclaimer">消息由程序自动抓取并经 AI 解析，仅供个人研究参考；引用请核对原始来源，不构成投资建议。</text>
+    </block>
+
+    <!-- 排序方式选择层（自定义，避免依赖 wx.showActionSheet） -->
+    <view class="sort-mask" wx:if="{{showSortSheet}}" bindtap="closeSort">
+        <view class="sort-sheet" catchtap="noop">
+            <text class="sort-sheet-title">选择排序方式</text>
+            <view class="sort-option {{sortBy === 'time' ? 'selected' : ''}}" data-sort="time" bindtap="chooseSort">
+                <text>按时间（最新在前）</text>
+                <text class="sort-check" wx:if="{{sortBy === 'time'}}">✓</text>
+            </view>
+            <view class="sort-option {{sortBy === 'score' ? 'selected' : ''}}" data-sort="score" bindtap="chooseSort">
+                <text>按评分（影响分高在前）</text>
+                <text class="sort-check" wx:if="{{sortBy === 'score'}}">✓</text>
+            </view>
+            <text class="sort-cancel" bindtap="closeSort">取消</text>
+        </view>
+    </view>
+</view>

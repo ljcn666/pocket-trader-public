@@ -1,0 +1,144 @@
+.detail-card {
+    padding: 28rpx 28rpx 24rpx;
+}
+
+/* 头部 */
+.detail-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    border-bottom: 2rpx solid #f0f1f3;
+    padding-bottom: 20rpx;
+    margin-bottom: 20rpx;
+}
+
+.detail-head-main {
+    flex: 1;
+    min-width: 0;
+    padding-right: 16rpx;
+}
+
+.detail-time {
+    display: block;
+    font-size: 23rpx;
+    color: #8a9099;
+    margin-bottom: 12rpx;
+}
+
+.detail-title {
+    display: block;
+    font-size: 36rpx;
+    font-weight: 700;
+    color: #1f2329;
+    line-height: 1.5;
+}
+
+.bold {
+    font-weight: 700;
+    color: #111827;
+}
+
+.detail-head-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    flex-shrink: 0;
+}
+
+.detail-head-side .badge {
+    margin-bottom: 12rpx;
+}
+
+.score-num {
+    font-size: 38rpx;
+    font-weight: 700;
+    color: #c0392b;
+    line-height: 1;
+}
+
+/* 板块标签 */
+.sector-row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: 22rpx;
+}
+
+.sector-pill {
+    display: inline-flex;
+    align-items: center;
+    font-size: 23rpx;
+    font-weight: 500;
+    border-radius: 6rpx;
+    padding: 7rpx 16rpx;
+    margin-right: 10rpx;
+    margin-bottom: 10rpx;
+}
+
+.sector-dot {
+    width: 10rpx;
+    height: 10rpx;
+    border-radius: 50%;
+    margin-right: 8rpx;
+    flex-shrink: 0;
+}
+
+/* 内容 / 关注原因段 */
+.detail-section {
+    margin-bottom: 24rpx;
+}
+
+.detail-section-title {
+    display: flex;
+    align-items: center;
+    font-size: 26rpx;
+    font-weight: 700;
+    color: #1f2329;
+    margin-bottom: 12rpx;
+}
+
+.title-bar {
+    width: 6rpx;
+    height: 28rpx;
+    background: #8a9099;
+    border-radius: 3rpx;
+    margin-right: 12rpx;
+}
+
+.detail-section.reason .title-bar {
+    background: #c0392b;
+}
+
+.detail-section-body {
+    font-size: 28rpx;
+    color: #3a3f47;
+    line-height: 1.85;
+    letter-spacing: 0.3rpx;
+}
+
+/* 信源 */
+.detail-foot {
+    display: flex;
+    align-items: flex-start;
+    border-top: 1rpx solid #f0f1f3;
+    padding-top: 18rpx;
+    margin-top: 8rpx;
+    margin-bottom: 16rpx;
+}
+
+.detail-foot-label {
+    flex-shrink: 0;
+    font-size: 22rpx;
+    color: #c0392b;
+    background: #fdecea;
+    border-radius: 4rpx;
+    padding: 4rpx 12rpx;
+    margin-right: 14rpx;
+}
+
+.detail-source {
+    flex: 1;
+    min-width: 0;
+    font-size: 22rpx;
+    color: #9aa0a8;
+    line-height: 1.6;
+}

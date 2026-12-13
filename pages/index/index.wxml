@@ -1,0 +1,88 @@
+<view class="page home-page">
+    <!-- 深色炫酷 Hero -->
+    <view class="hero">
+        <view class="hero-glow hero-glow-1"></view>
+        <view class="hero-glow hero-glow-2"></view>
+        <view class="hero-grid"></view>
+        <view class="hero-brand">
+            <view class="brand-dot"></view>
+            <text class="brand-text">AI 智能研判 · 一站式</text>
+        </view>
+        <text class="hero-title">个人炒股助手</text>
+        <text class="hero-sub">消息 · 策略 · 外围 · 持仓 · 短线，一站式研判</text>
+    </view>
+
+    <view class="content-wrap">
+        <view class="state-card" wx:if="{{authState === 'checking'}}">
+            <view class="spinner"></view>
+            <text class="state-title">正在加载</text>
+            <text class="state-description">请稍候…</text>
+        </view>
+
+        <view class="card login-card" wx:elif="{{authState === 'signed-out'}}">
+            <login-panel bind:signedin="onSignedIn" />
+        </view>
+
+        <block wx:else>
+            <!-- 悬浮欢迎卡 -->
+            <view class="welcome">
+                <view class="welcome-avatar">
+                    <text class="welcome-avatar-text">投</text>
+                </view>
+                <view class="welcome-info">
+                    <text class="welcome-greeting">你好{{userName ? '，' + userName : ''}}</text>
+                    <text class="welcome-desc">AI 结合多源信息综合研判 · 仅供研究参考</text>
+                </view>
+                <view class="welcome-badge">AI</view>
+            </view>
+
+            <!-- 模块标题 -->
+            <view class="section-head">
+                <view class="section-head-left">
+                    <text class="section-kicker">FUNCTIONS</text>
+                    <text class="section-title">功能模块</text>
+                </view>
+                <text class="section-count">05</text>
+            </view>
+
+            <!-- 功能模块网格 -->
+            <view class="module-grid">
+                <view class="module-item module-{{item.theme}}" wx:for="{{modules}}" wx:key="key" data-path="{{item.path}}" data-tab="{{item.tab}}" bindtap="goModule">
+                    <view class="module-top">
+                        <view class="module-icon-wrap">
+                            <text class="module-icon">{{item.icon}}</text>
+                        </view>
+                        <text class="module-arrow">›</text>
+                    </view>
+                    <text class="module-title">{{item.title}}</text>
+                    <text class="module-desc">{{item.desc}}</text>
+                    <view class="module-glow"></view>
+                </view>
+            </view>
+
+            <!-- 使用提示（可折叠） -->
+            <view class="tips-card">
+                <view class="tips-head" bindtap="toggleTips">
+                    <view class="tips-head-left">
+                        <view class="tips-icon-wrap"><text class="tips-icon">✦</text></view>
+                        <text class="tips-title">使用提示</text>
+                    </view>
+                    <view class="tips-head-right">
+                        <text class="tips-hint">数据自动抓取</text>
+                        <text class="tips-arrow {{tipsOpen ? 'open' : ''}}">▾</text>
+                    </view>
+                </view>
+                <view class="tips-body" wx:if="{{tipsOpen}}">
+                    <view class="tip-row" wx:for="{{tips}}" wx:key="n">
+                        <text class="tip-num">{{item.n}}</text>
+                        <view class="tip-content">
+                            <text class="tip-title">{{item.t}}</text>
+                            <text class="tip-desc">{{item.d}}</text>
+                        </view>
+                    </view>
+                    <text class="tips-disclaimer">以上分析均由 AI 生成，仅供个人研究参考，不构成投资建议。</text>
+                </view>
+            </view>
+        </block>
+    </view>
+</view>

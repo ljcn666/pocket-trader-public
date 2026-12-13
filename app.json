@@ -1,0 +1,36 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/news/news",
+    "pages/strategy/strategy",
+    "pages/portfolio/portfolio",
+    "pages/reports/reports",
+    "pages/global/global",
+    "pages/shortline/shortline",
+    "pages/report-detail/report-detail",
+    "pages/news-detail/news-detail"
+  ],
+  "window": {
+    "navigationBarTitleText": "个人炒股助手",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f5f6f8",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#8a9099",
+    "selectedColor": "#c0392b",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "首页" },
+      { "pagePath": "pages/news/news", "text": "消息" },
+      { "pagePath": "pages/strategy/strategy", "text": "策略" },
+      { "pagePath": "pages/portfolio/portfolio", "text": "持仓" },
+      { "pagePath": "pages/reports/reports", "text": "报告" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

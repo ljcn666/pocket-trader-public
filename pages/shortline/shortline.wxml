@@ -1,0 +1,219 @@
+<view class="page">
+    <view class="state-card" wx:if="{{authState === 'checking'}}">
+        <view class="spinner"></view>
+        <text class="state-title">正在加载</text>
+    </view>
+
+    <view class="card" wx:elif="{{authState === 'signed-out'}}">
+        <text class="card-title">登录后查看短线博弈</text>
+        <login-panel bind:signedin="onSignedIn" />
+    </view>
+
+    <block wx:else>
+        <!-- 顶部说明（精简为一行） -->
+        <view class="intro-card">
+            <view class="intro-head">
+                <text class="intro-title">短线博弈</text>
+                <text class="intro-badge">收盘后自动更新</text>
+            </view>
+            <text class="intro-desc">涨停梯队 · 断板热度 · 个股推荐 · 风险提示</text>
+            <text class="intro-time" wx:if="{{updatedAt}}">更新于 {{updatedAt}}</text>
+        </view>
+
+        <view class="state-card" wx:if="{{listLoading}}">
+            <text class="state-title">加载中…</text>
+        </view>
+
+        <view class="state-card" wx:elif="{{blocks.length === 0}}">
+            <text class="state-title">暂无短线博弈报告</text>
+            <text class="state-description">收盘任务会在交易日 15:30 后写入当日报告，请稍后重新进入页面。</text>
+        </view>
+
+        <block wx:else>
+            <!-- 报告头部：标题 + 交易日 + 元信息条 -->
+            <view class="hero-card">
+                <view class="hero-head">
+                    <view class="hero-icon">⚡</view>
+                    <view class="hero-main">
+                        <text class="hero-title">{{title}}</text>
+                        <text class="hero-date" wx:if="{{tradeDate}}">数据基准日 · {{tradeDate}}</text>
+                    </view>
+                </view>
+                <view class="meta-grid" wx:if="{{meta.length > 0}}">
+                    <view class="meta-item" wx:for="{{meta}}" wx:key="label" wx:for-item="m">
+                        <text class="meta-label">{{m.label}}</text>
+                        <text class="meta-value">{{m.value}}</text>
+                    </view>
+                </view>
+            </view>
+
+            <!-- 正文：按解析块渲染 -->
+            <block wx:for="{{blocks}}" wx:key="k" wx:for-item="block">
+                <!-- 市场温度计：指数卡 + 涨跌分布条 + 关键统计 -->
+                <view class="card viz-card" wx:if="{{block.type === 'temperature'}}">
+                    <view class="viz-head">
+                        <text class="viz-icon">📊</text>
+                        <text class="viz-title">市场温度计</text>
+                        <text class="viz-note">收盘快照</text>
+                    </view>
+                    <view class="index-grid">
+                        <view class="index-item" wx:for="{{block.indices}}" wx:for-item="idx" wx:key="name">
+                            <text class="index-name">{{idx.name}}</text>
+                            <text class="index-pct {{idx.tone}}">{{idx.value}}</text>
+                            <text class="index-point" wx:if="{{idx.point}}">{{idx.point}}</text>
+                        </view>
+                    </view>
+                    <view class="breadth-block">
+                        <view class="breadth-head">
+                            <text class="breadth-title">涨跌家数</text>
+                            <view class="breadth-legend">
+                                <view class="legend-dot up-dot"></view><text>{{block.upCount}} 涨</text>
+                                <view class="legend-dot down-dot"></view><text>{{block.downCount}} 跌</text>
+                            </view>
+                        </view>
+                        <view class="breadth-bar">
+                            <view class="breadth-up" style="width:{{block.upWidth}}%"></view>
+                            <view class="breadth-down" style="width:{{block.downWidth}}%"></view>
+                        </view>
+                    </view>
+                    <view class="stat-strip">
+                        <view class="stat-cell">
+                            <text class="stat-label">两市成交</text>
+                            <text class="stat-value">{{block.amount}}</text>
+                            <text class="stat-sub" wx:if="{{block.delta}}">放量 {{block.delta}}</text>
+                        </view>
+                        <view class="stat-cell">
+                            <text class="stat-label">涨停 / 炸板</text>
+                            <text class="stat-value"><text class="up">{{block.limitUp}}</text> / <text class="down">{{block.broken}}</text></text>
+                            <text class="stat-sub">跌停 {{block.limitDown}} 家</text>
+                        </view>
+                        <view class="stat-cell">
+                            <text class="stat-label">封板率</text>
+                            <text class="stat-value">{{block.sealRate}}%</text>
+                            <text class="stat-sub">封板质量</text>
+                        </view>
+                    </view>
+                    <text class="viz-alt" wx:if="{{block.altNote}}">※ {{block.altNote}}</text>
+                </view>
+
+                <!-- 连板梯队：条形图 + 结构结论 -->
+                <view class="card viz-card" wx:elif="{{block.type === 'ladder'}}">
+                    <view class="viz-head">
+                        <text class="viz-icon">📶</text>
+                        <text class="viz-title">连板梯队结构</text>
+                        <text class="viz-note">家数分布</text>
+                    </view>
+                    <view class="ladder-row" wx:for="{{block.tiers}}" wx:for-item="t" wx:key="label">
+                        <text class="ladder-label">{{t.label}}</text>
+                        <view class="ladder-track">
+                            <view class="ladder-fill {{t.hot ? 'hot' : ''}}" style="width:{{t.width}}%"></view>
+                        </view>
+                        <text class="ladder-count {{t.hot ? 'hot' : ''}}">{{t.count}} 只</text>
+                    </view>
+                    <view class="ladder-summary">
+                        <view class="ladder-chip">
+                            <text class="chip-label">连板占比</text>
+                            <text class="chip-value">{{block.ratio}}</text>
+                        </view>
+                        <view class="ladder-chip">
+                            <text class="chip-label">高位封单</text>
+                            <text class="chip-value">{{block.seal}}</text>
+                            <text class="chip-sub">占全池 {{block.sealPct}}</text>
+                        </view>
+                    </view>
+                    <view class="ladder-conclusion" wx:if="{{block.conclusion}}">
+                        <text class="conclusion-mark">◈</text>
+                        <text>本日特征：{{block.conclusion}}</text>
+                    </view>
+                </view>
+
+                <!-- 章节标题 -->
+                <view class="section-head" wx:if="{{block.type === 'h2'}}">
+                    <view class="section-no" wx:if="{{block.no}}">{{block.no}}</view>
+                    <text class="section-title">{{block.text}}</text>
+                </view>
+
+                <!-- 小节标题 -->
+                <view class="subhead" wx:elif="{{block.type === 'h3'}}">
+                    <view class="subhead-bar"></view>
+                    <text class="subhead-text">{{block.text}}</text>
+                </view>
+
+                <!-- 普通段落 -->
+                <view class="card text-card" wx:elif="{{block.type === 'p'}}">
+                    <view class="para"><text wx:for="{{block.segments}}" wx:for-item="seg" wx:for-index="segIdx" wx:key="k" class="{{seg.bold ? 'bold' : ''}} {{seg.color ? 'seg-' + seg.color : ''}} {{seg.kind ? 'seg-' + seg.kind : ''}}">{{seg.text}}</text></view>
+                </view>
+
+                <!-- 表格：按百分比分配列宽，整体适配屏宽，无横向滚动 -->
+                <view class="card seesaw-card" wx:elif="{{block.type === 'table' && block.variant === 'seesaw'}}">
+                    <view class="seesaw-card-head"><text class="seesaw-card-icon">⇄</text><text>盘中资金分流时序</text></view>
+                    <view class="seesaw-row" wx:for="{{block.seesawRows}}" wx:for-item="sr" wx:key="k">
+                        <view class="seesaw-time">{{sr.time}}</view>
+                        <view class="seesaw-side up">
+                            <text class="seesaw-side-label">拉升方</text>
+                            <text class="seesaw-side-text">{{sr.up}}</text>
+                        </view>
+                        <view class="seesaw-link">资金分流 · 对手承压</view>
+                        <view class="seesaw-side down">
+                            <text class="seesaw-side-label">承压方</text>
+                            <text class="seesaw-side-text">{{sr.down}}</text>
+                        </view>
+                        <view class="seesaw-meta"><text class="seesaw-meta-tag">同步数据</text><text class="seesaw-meta-text">{{sr.sync}}</text></view>
+                        <view class="seesaw-meta logic"><text class="seesaw-meta-tag">联动逻辑</text><text class="seesaw-meta-text">{{sr.logic}}</text></view>
+                    </view>
+                </view>
+
+                <view class="card table-card" wx:elif="{{block.type === 'table'}}">
+                    <view class="tbl">
+                        <view class="tbl-row tbl-head">
+                            <text class="tbl-cell" wx:for="{{block.headers}}" wx:for-item="h" wx:for-index="hIdx" wx:key="k" style="width:{{block.widths[hIdx]}}%">{{h.text}}</text>
+                        </view>
+                        <view class="tbl-row {{rowIdx % 2 === 1 ? 'tbl-alt' : ''}}" wx:for="{{block.rows}}" wx:for-item="row" wx:for-index="rowIdx" wx:key="k">
+                            <text class="tbl-cell {{cIdx === 0 ? 'tbl-first' : ''}}" wx:for="{{row.cells}}" wx:for-item="cell" wx:for-index="cIdx" wx:key="k" style="width:{{block.widths[cIdx]}}%">{{cell.text}}</text>
+                        </view>
+                    </view>
+                </view>
+
+                <!-- 有序列表：编号卡片 -->
+                <view class="card list-card" wx:elif="{{block.type === 'list'}}">
+                    <view class="list-item" wx:for="{{block.items}}" wx:for-item="item" wx:for-index="itemIdx" wx:key="no">
+                        <view class="list-no">{{item.no}}</view>
+                        <view class="list-main">
+                            <view class="list-body"><text wx:for="{{item.segments}}" wx:for-item="seg" wx:for-index="segIdx" wx:key="k" class="{{seg.bold ? 'bold' : ''}} {{seg.color ? 'seg-' + seg.color : ''}} {{seg.kind ? 'seg-' + seg.kind : ''}}">{{seg.text}}</text></view>
+                            <view class="exit-plan" wx:if="{{item.exitPlan}}">
+                                <view class="exit-title">证伪与退出纪律</view>
+                                <view class="exit-row">
+                                    <text class="exit-label falsify">证伪信号</text>
+                                    <text class="exit-value">{{item.exitPlan.falsify}}</text>
+                                </view>
+                                <view class="exit-row">
+                                    <text class="exit-label stop">止损位</text>
+                                    <text class="exit-value stop">{{item.exitPlan.stop}}</text>
+                                </view>
+                                <view class="exit-row">
+                                    <text class="exit-label period">持有周期</text>
+                                    <text class="exit-value">{{item.exitPlan.period}}</text>
+                                </view>
+                                <view class="exit-row" wx:if="{{item.exitPlan.alternative}}">
+                                    <text class="exit-label alternative">替代方案</text>
+                                    <text class="exit-value alternative">{{item.exitPlan.alternative}}</text>
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+
+                <!-- 分隔线 -->
+                <view class="divider" wx:elif="{{block.type === 'divider'}}"></view>
+            </block>
+
+            <!-- 信源 -->
+            <view class="card source-card" wx:if="{{reportSource}}">
+                <text class="source-label">数据来源</text>
+                <text class="source-text">{{reportSource}}</text>
+            </view>
+
+            <text class="disclaimer">本内容由 AI 生成，短线博弈风险极高，仅供个人研究参考，不构成投资建议。</text>
+        </block>
+    </block>
+</view>

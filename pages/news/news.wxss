@@ -1,0 +1,300 @@
+.header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12rpx;
+}
+
+.diagnose-btn {
+    margin-top: 8rpx;
+    font-size: 24rpx;
+    color: #c0392b;
+    border: 1rpx solid #c0392b;
+    background: #ffffff;
+    border-radius: 999rpx;
+    padding: 6rpx 28rpx;
+}
+
+.diagnose-panel {
+    background: #1f2430;
+    border-radius: 12rpx;
+    padding: 24rpx;
+    margin-bottom: 24rpx;
+}
+
+.diagnose-title {
+    display: block;
+    color: #f5b731;
+    font-size: 24rpx;
+    font-weight: 700;
+    margin-bottom: 12rpx;
+}
+
+.diagnose-line {
+    display: block;
+    color: #d7dbe3;
+    font-size: 22rpx;
+    line-height: 1.7;
+    word-break: break-all;
+}
+
+.filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20rpx;
+}
+
+.filter-tabs {
+    display: flex;
+    align-items: center;
+}
+
+.filter-item {
+    font-size: 26rpx;
+    color: #6b7280;
+    padding: 10rpx 24rpx;
+    margin-right: 12rpx;
+    background: #ffffff;
+    border-radius: 999rpx;
+}
+
+.filter-item.active {
+    background: #c0392b;
+    color: #ffffff;
+}
+
+.sort-btn {
+    display: flex;
+    align-items: center;
+    padding: 10rpx 20rpx;
+    background: #ffffff;
+    border: 1rpx solid #e5e7eb;
+    border-radius: 999rpx;
+    flex-shrink: 0;
+}
+
+.sort-btn-hover {
+    background: #f3f4f6;
+}
+
+.sort-icon {
+    font-size: 26rpx;
+    color: #c0392b;
+    margin-right: 8rpx;
+    line-height: 1;
+}
+
+.sort-label {
+    font-size: 24rpx;
+    color: #4b5563;
+}
+
+/* 研报式消息卡片 */
+.news-card {
+    background: #ffffff;
+    border-radius: 12rpx;
+    padding: 24rpx 24rpx 20rpx;
+    margin-bottom: 20rpx;
+    box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.news-card-hover {
+    background: #fafafb;
+}
+
+.news-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    border-bottom: 2rpx solid #f0f1f3;
+    padding-bottom: 16rpx;
+    margin-bottom: 16rpx;
+}
+
+.news-head-main {
+    flex: 1;
+    min-width: 0;
+    padding-right: 16rpx;
+}
+
+.news-time {
+    display: block;
+    font-size: 22rpx;
+    color: #8a9099;
+    margin-bottom: 8rpx;
+}
+
+.news-title {
+    display: block;
+    font-size: 30rpx;
+    font-weight: 700;
+    color: #1f2329;
+    line-height: 1.5;
+}
+
+.bold {
+    font-weight: 700;
+    color: #111827;
+}
+
+.news-head-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    flex-shrink: 0;
+}
+
+.news-head-side .badge {
+    margin-bottom: 10rpx;
+}
+
+.score-num {
+    font-size: 34rpx;
+    font-weight: 700;
+    color: #c0392b;
+    line-height: 1;
+}
+
+/* 板块标签行 */
+.sector-row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: 16rpx;
+}
+
+.sector-pill {
+    display: inline-flex;
+    align-items: center;
+    font-size: 22rpx;
+    font-weight: 500;
+    border-radius: 6rpx;
+    padding: 7rpx 14rpx;
+    margin-right: 10rpx;
+    margin-bottom: 8rpx;
+}
+
+.sector-dot {
+    width: 10rpx;
+    height: 10rpx;
+    border-radius: 50%;
+    margin-right: 8rpx;
+    flex-shrink: 0;
+}
+
+/* 内容 / 关注原因段 */
+.news-section {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 14rpx;
+}
+
+.section-tag {
+    flex-shrink: 0;
+    font-size: 22rpx;
+    color: #8a9099;
+    background: #f4f5f7;
+    border-radius: 4rpx;
+    padding: 4rpx 10rpx;
+    margin-right: 14rpx;
+    margin-top: 4rpx;
+}
+
+.news-section.reason .section-tag {
+    color: #c0392b;
+    background: #fdecea;
+}
+
+.section-body {
+    flex: 1;
+    min-width: 0;
+    font-size: 26rpx;
+    color: #4e535b;
+    line-height: 1.65;
+}
+
+/* 信源行 */
+.news-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1rpx solid #f0f1f3;
+    padding-top: 14rpx;
+    margin-top: 4rpx;
+}
+
+.news-source {
+    flex: 1;
+    min-width: 0;
+    font-size: 21rpx;
+    color: #9aa0a8;
+    line-height: 1.5;
+}
+
+.detail-hint {
+    flex-shrink: 0;
+    font-size: 21rpx;
+    color: #c0392b;
+    margin-left: 16rpx;
+}
+
+/* 排序方式选择层 */
+.sort-mask {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: flex-end;
+    z-index: 100;
+}
+
+.sort-sheet {
+    width: 100%;
+    background: #ffffff;
+    border-radius: 24rpx 24rpx 0 0;
+    padding: 32rpx 32rpx 48rpx;
+    box-sizing: border-box;
+}
+
+.sort-sheet-title {
+    display: block;
+    text-align: center;
+    font-size: 28rpx;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 20rpx;
+}
+
+.sort-option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 26rpx 0;
+    font-size: 28rpx;
+    color: #374151;
+    border-top: 1rpx solid #f3f4f6;
+}
+
+.sort-option.selected {
+    color: #c0392b;
+    font-weight: 600;
+}
+
+.sort-check {
+    margin-left: 12rpx;
+    color: #c0392b;
+}
+
+.sort-cancel {
+    display: block;
+    text-align: center;
+    font-size: 28rpx;
+    color: #6b7280;
+    padding: 24rpx 0;
+    margin-top: 12rpx;
+    border-top: 1rpx solid #f3f4f6;
+}

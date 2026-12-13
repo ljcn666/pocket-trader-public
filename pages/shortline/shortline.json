@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "短线博弈",
+  "usingComponents": {
+    "login-panel": "../../components/login-panel/login-panel"
+  }
+}

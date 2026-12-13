@@ -1,0 +1,29 @@
+.back-bar {
+    display: inline-flex;
+    align-items: center;
+    padding: 10rpx 20rpx 10rpx 12rpx;
+    background: #ffffff;
+    border: 1rpx solid #eceef1;
+    border-radius: 999rpx;
+    box-shadow: 0 2rpx 10rpx rgba(31, 35, 41, .04);
+    margin-bottom: 20rpx;
+}
+
+.back-bar-hover {
+    background: #f6f7f9;
+}
+
+.back-arrow {
+    font-size: 40rpx;
+    line-height: 1;
+    color: #c0392b;
+    margin-right: 6rpx;
+    margin-top: -4rpx;
+    font-weight: 300;
+}
+
+.back-text {
+    font-size: 26rpx;
+    font-weight: 600;
+    color: #4e535b;
+}

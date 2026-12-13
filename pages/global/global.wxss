@@ -1,0 +1,419 @@
+/* 外围市场 · 图表化视图 */
+
+.page-head {
+    margin-bottom: 24rpx;
+}
+
+.head-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8rpx;
+}
+
+.head-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.update-time {
+    font-size: 22rpx;
+    color: #9aa0a6;
+    flex-shrink: 0;
+    margin-left: 12rpx;
+}
+
+/* 美股收盘数据醒目标注 */
+.snapshot-banner {
+    display: flex;
+    align-items: center;
+    margin-top: 14rpx;
+    padding: 12rpx 16rpx;
+    background: #fff8e6;
+    border: 1rpx solid #f5e2b0;
+    border-radius: 12rpx;
+}
+
+.snapshot-badge {
+    flex-shrink: 0;
+    font-size: 20rpx;
+    font-weight: 600;
+    color: #8a6116;
+    background: #f7e5b5;
+    padding: 3rpx 12rpx;
+    border-radius: 999rpx;
+    margin-right: 12rpx;
+}
+
+.snapshot-text {
+    font-size: 22rpx;
+    color: #8a6116;
+    line-height: 1.4;
+}
+
+.inline-state {
+    padding: 32rpx 28rpx;
+}
+
+.head-title {
+    font-size: 40rpx;
+    font-weight: 700;
+    color: #1f2329;
+}
+
+.tag {
+    font-size: 20rpx;
+    padding: 4rpx 14rpx;
+    border-radius: 999rpx;
+    margin-left: 16rpx;
+}
+
+.tag-demo {
+    background: #fff3e0;
+    color: #b7791f;
+}
+
+.tag-live {
+    background: #e8f5ee;
+    color: #1e8449;
+}
+
+.card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.card-head .card-title {
+    margin-bottom: 12rpx;
+}
+
+.card-note {
+    font-size: 22rpx;
+    color: #9aa0a6;
+}
+
+.tap-head {
+    padding: 4rpx 0;
+}
+
+/* 主要指数卡片 */
+.index-grid,
+.sector-grid {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -1%;
+}
+
+.index-card,
+.sector-card {
+    width: 48%;
+    margin: 1%;
+    padding: 20rpx 18rpx;
+    background: #f8f9fb;
+    border: 1rpx solid #eceef1;
+    border-radius: 16rpx;
+    box-sizing: border-box;
+}
+
+.index-top {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12rpx;
+}
+
+.index-icon {
+    font-size: 28rpx;
+    margin-right: 10rpx;
+}
+
+.index-name {
+    font-size: 26rpx;
+    font-weight: 600;
+    color: #4e535b;
+}
+
+.index-value {
+    display: block;
+    font-size: 36rpx;
+    font-weight: 700;
+    color: #1f2329;
+    line-height: 1.2;
+}
+
+.index-change {
+    display: block;
+    font-size: 24rpx;
+    font-weight: 600;
+    margin: 8rpx 0 14rpx;
+}
+
+.bar-track {
+    height: 8rpx;
+    background: #e8eaed;
+    border-radius: 8rpx;
+    overflow: hidden;
+}
+
+.bar-fill,
+.mini-fill {
+    height: 100%;
+    border-radius: 8rpx;
+}
+
+.bar-up {
+    background: linear-gradient(90deg, #f3a29a, #c0392b);
+}
+
+.bar-down {
+    background: linear-gradient(90deg, #8fd0aa, #1e8449);
+}
+
+/* 指数柱状对比图：零轴居中，涨向上、跌向下 */
+.column-chart {
+    position: relative;
+    display: flex;
+    height: 260rpx;
+    margin: 16rpx 0 8rpx;
+}
+
+.zero-line {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 2rpx;
+    background: #d5d9df;
+    z-index: 1;
+}
+
+.chart-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 2;
+}
+
+.chart-half {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.chart-half.top {
+    align-items: flex-end;
+}
+
+.chart-half.bottom {
+    align-items: flex-start;
+}
+
+.chart-bar {
+    width: 40rpx;
+}
+
+.up-bar {
+    background: linear-gradient(180deg, #e57373, #c0392b);
+    border-radius: 8rpx 8rpx 0 0;
+}
+
+.down-bar {
+    background: linear-gradient(180deg, #1e8449, #7dce94);
+    border-radius: 0 0 8rpx 8rpx;
+}
+
+.chart-labels {
+    display: flex;
+}
+
+.chart-label {
+    flex: 1;
+    text-align: center;
+    font-size: 20rpx;
+    color: #8a9099;
+    line-height: 1.3;
+}
+
+/* 热门板块网格卡片 */
+.sector-line {
+    display: flex;
+    align-items: center;
+}
+
+.sector-icon {
+    font-size: 26rpx;
+    margin-right: 10rpx;
+}
+
+.sector-name {
+    font-size: 26rpx;
+    font-weight: 600;
+    color: #33383f;
+    flex: 1;
+}
+
+.sector-change {
+    font-size: 24rpx;
+    font-weight: 600;
+}
+
+.mini-track {
+    height: 6rpx;
+    background: #e8eaed;
+    border-radius: 6rpx;
+    margin-top: 14rpx;
+    overflow: hidden;
+}
+
+/* 板块涨跌排行：中轴为零点，红右绿左 */
+.rank-head {
+    align-items: center;
+}
+
+.rank-tabs {
+    display: flex;
+    background: #f1f3f5;
+    border-radius: 999rpx;
+    padding: 4rpx;
+    flex-shrink: 0;
+}
+
+.rank-tab {
+    font-size: 22rpx;
+    color: #7a808a;
+    padding: 8rpx 22rpx;
+    border-radius: 999rpx;
+    line-height: 1;
+    transition: all 0.2s ease;
+}
+
+.rank-tab.tab-active {
+    font-weight: 600;
+    box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.08);
+}
+
+.rank-tab.tab-up.tab-active {
+    color: #c0392b;
+    background: #fff;
+}
+
+.rank-tab.tab-down.tab-active {
+    color: #1e8449;
+    background: #fff;
+}
+
+.rank-subnote {
+    display: block;
+    font-size: 22rpx;
+    color: #9aa0a6;
+    margin: -4rpx 0 12rpx;
+}
+
+.rank-empty {
+    text-align: center;
+    font-size: 24rpx;
+    color: #9aa0a6;
+    padding: 32rpx 0;
+}
+
+.rank-row {
+    display: flex;
+    align-items: center;
+    height: 56rpx;
+}
+
+.rank-name {
+    width: 150rpx;
+    font-size: 24rpx;
+    color: #4e535b;
+}
+
+.rank-track {
+    flex: 1;
+    position: relative;
+    height: 20rpx;
+    background: #f3f4f6;
+    border-radius: 10rpx;
+}
+
+.rank-zero {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2rpx;
+    background: #cbd0d6;
+}
+
+.rank-fill {
+    position: absolute;
+    top: 3rpx;
+    height: 14rpx;
+    border-radius: 6rpx;
+}
+
+.up-fill {
+    background: #c0392b;
+}
+
+.down-fill {
+    background: #1e8449;
+}
+
+.rank-value {
+    width: 110rpx;
+    text-align: right;
+    font-size: 24rpx;
+    font-weight: 600;
+}
+
+/* 分析报告对应当前榜单的标签 */
+.report-mode-tag {
+    font-size: 20rpx;
+    padding: 6rpx 14rpx;
+    border-radius: 999rpx;
+    flex-shrink: 0;
+    margin-left: 12rpx;
+}
+
+.report-mode-tag.tag-up {
+    color: #c0392b;
+    background: #fdecea;
+}
+
+.report-mode-tag.tag-down {
+    color: #1e8449;
+    background: #e8f5ee;
+}
+
+/* 表单与按钮 */
+.btn-row {
+    display: flex;
+    margin: 16rpx 0;
+}
+
+.btn-row button {
+    flex: 1;
+    margin: 0 8rpx;
+    font-size: 26rpx;
+}
+
+.analyze-button {
+    margin-top: 20rpx;
+    width: 100%;
+}
+
+.spinner {
+    width: 48rpx;
+    height: 48rpx;
+    margin: 0 auto 20rpx;
+    border: 5rpx solid #eceef1;
+    border-top-color: #c0392b;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}

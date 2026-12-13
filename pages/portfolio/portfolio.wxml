@@ -1,0 +1,225 @@
+<view class="page">
+    <back-bar label="返回首页" />
+    <view class="state-card" wx:if="{{authState === 'checking'}}">
+        <view class="spinner"></view>
+        <text class="state-title">正在加载</text>
+    </view>
+
+    <view class="card" wx:elif="{{authState === 'signed-out'}}">
+        <text class="card-title">登录后管理持仓</text>
+        <login-panel bind:signedin="onSignedIn" />
+    </view>
+
+    <block wx:else>
+        <view class="list-head">
+            <view class="list-head-title-wrap">
+                <text class="list-head-bar"></text>
+                <text class="list-head-title">持仓个股</text>
+            </view>
+            <button class="add-btn-light" size="mini" bindtap="openForm">＋ 新增</button>
+        </view>
+
+        <view class="card" wx:if="{{showForm}}">
+            <text class="section-label">股票代码<text class="label-optional">（与名称二选一）</text></text>
+            <input class="field-input" placeholder="如 600519" value="{{form.stock_code}}" data-field="stock_code" bindinput="onFieldInput" />
+            <text class="section-label">股票名称<text class="label-optional">（与代码二选一）</text></text>
+            <input class="field-input" placeholder="如 贵州茅台" value="{{form.stock_name}}" data-field="stock_name" bindinput="onFieldInput" />
+            <text class="section-label">持有份额（股）</text>
+            <input class="field-input" type="number" placeholder="如 100" value="{{form.shares}}" data-field="shares" bindinput="onFieldInput" />
+            <text class="section-label">成本价（¥）</text>
+            <input class="field-input" type="digit" placeholder="如 1680.50" value="{{form.cost_price}}" data-field="cost_price" bindinput="onFieldInput" />
+
+            <text class="section-label">备注（可选）</text>
+            <input class="field-input" placeholder="买入逻辑、目标价等" value="{{form.note}}" data-field="note" bindinput="onFieldInput" />
+            <view class="form-actions">
+                <button class="primary-button" loading="{{loading}}" disabled="{{loading}}" bindtap="saveHolding">保存</button>
+                <button class="ghost-button" bindtap="closeForm">取消</button>
+            </view>
+            <text class="error-text" wx:if="{{error}}">{{error}}</text>
+        </view>
+
+        <view class="state-card" wx:if="{{listLoading}}">
+            <text class="state-title">加载中…</text>
+        </view>
+
+        <view class="state-card error-state" wx:elif="{{listError}}">
+            <text class="state-title">⚠ 持仓加载失败</text>
+            <text class="state-description">{{listError}}</text>
+            <text class="state-description">请在微信右上角「···」→「打开调试」后重新进入。</text>
+        </view>
+
+        <view class="state-card" wx:elif="{{holdings.length === 0}}">
+            <text class="state-title">暂无持仓</text>
+            <text class="state-description">点击「新增持仓」录入你的个股；录入后才会展示对应的 AI 操作建议与明日操作结论。</text>
+        </view>
+
+        <view class="holding-card" wx:for="{{holdings}}" wx:key="id">
+            <view class="holding-top">
+                <view class="stock-avatar">{{item.initial}}</view>
+                <view class="holding-identity">
+                    <view class="holding-name-row">
+                        <text class="holding-name">{{item.stock_name || item.stock_code}}</text>
+                        <text class="stock-code-tag" wx:if="{{item.stock_code}}">{{item.stock_code}}</text>
+                    </view>
+                    <text class="holding-note" wx:if="{{item.note}}">{{item.note}}</text>
+                </view>
+                <view class="holding-actions">
+                    <view class="action-btn" data-item="{{item}}" bindtap="openForm">编辑</view>
+                    <view class="action-btn action-danger" data-id="{{item.id}}" bindtap="removeHolding">删除</view>
+                </view>
+            </view>
+            <view class="holding-metrics">
+                <view class="h-metric">
+                    <text class="hm-value">{{item.shares}}</text>
+                    <text class="hm-label">持有股数</text>
+                </view>
+                <view class="h-metric">
+                    <text class="hm-value">{{item.cost_price}}</text>
+                    <text class="hm-label">成本价（¥）</text>
+                </view>
+                <view class="h-metric hm-highlight">
+                    <text class="hm-value">{{item.cost_total}}</text>
+                    <text class="hm-label">持仓成本（¥）</text>
+                </view>
+            </view>
+
+            <!-- 技术面：现价盈亏 + 均线位置 -->
+            <view class="tech-panel" wx:if="{{item.hasTech}}">
+                <view class="tech-panel-head">
+                    <text class="tech-panel-title">技术面快照</text>
+                    <text class="tech-ma-shape {{item.maBullish === '多头排列' ? 'shape-bull' : (item.maBullish === '空头排列' ? 'shape-bear' : '')}}" wx:if="{{item.maBullish}}">{{item.maBullish}}</text>
+                </view>
+                <view class="tech-price-row">
+                    <view class="tech-price-item">
+                        <text class="tech-price-label">最新收盘</text>
+                        <text class="tech-price-value">¥{{item.current_price}}</text>
+                    </view>
+                    <view class="tech-price-item">
+                        <text class="tech-price-label">持仓盈亏</text>
+                        <text class="tech-price-value {{item.pnlUp ? 'pnl-up' : 'pnl-down'}}">{{item.pnlPct}}</text>
+                        <text class="tech-pnl-amount {{item.pnlUp ? 'pnl-up' : 'pnl-down'}}">{{item.pnlUp ? '+' : ''}}¥{{item.pnlAmount}}</text>
+                    </view>
+                    <view class="tech-price-item">
+                        <text class="tech-price-label">参考市值</text>
+                        <text class="tech-price-value">¥{{item.marketValue}}</text>
+                    </view>
+                </view>
+                <view class="tech-ma-row" wx:if="{{item.maStates.length > 0}}">
+                    <view class="tech-ma-chip {{s.up ? 'ma-up' : 'ma-down'}}" wx:for="{{item.maStates}}" wx:for-item="s" wx:key="label">
+                        <text class="tech-ma-chip-label">{{s.label}}线</text>
+                        <text class="tech-ma-chip-rel">{{s.relation}}</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+
+        <view class="cost-summary" wx:if="{{holdings.length > 0}}">
+            <text>共 {{holdings.length}} 只 · 持股 {{totalShares}} 股</text>
+            <text class="cost-summary-amount">总成本 ¥{{totalCost}}</text>
+        </view>
+
+        <view class="card ai-entry-card" wx:if="{{holdings.length > 0}}">
+            <view class="ai-heading">
+                <view class="ai-heading-icon">✦</view>
+                <view class="ai-heading-text">
+                    <text class="ai-heading-title">AI 操作建议</text>
+                    <text class="ai-heading-sub">收盘后自动更新 · 无需手动导入</text>
+                </view>
+            </view>
+            <view class="ai-desc">结合当日大盘、消息面与你的持仓，给出<text class="ai-desc-strong">加仓 / 减仓 / 做T / 止盈止损</text>的具体策略，下方直接查看完整报告。</view>
+            <view class="context-status">
+                <view class="context-chip {{newsCount > 0 ? 'ready' : ''}}">
+                    <text class="context-chip-dot"></text>
+                    <text>消息面 {{newsCount}} 条</text>
+                </view>
+                <view class="context-chip {{globalCount > 0 ? 'ready' : ''}}">
+                    <text class="context-chip-dot"></text>
+                    <text>外围 {{globalCount}} 项</text>
+                </view>
+                <text class="context-hint" wx:if="{{contextLoading}}">正在同步云端数据…</text>
+            </view>
+            <button class="regenerate-btn" loading="{{generating}}" disabled="{{generating || holdings.length === 0}}" bindtap="generate">↻ 重新分析生成</button>
+            <text class="error-text" wx:if="{{error}}">{{error}}</text>
+            <text class="muted" wx:if="{{tip}}">{{tip}}</text>
+        </view>
+
+        <!-- 持仓操作策略：仅在有持仓时展示，避免清仓后残留旧报告 -->
+        <block wx:if="{{holdings.length > 0 && reportBlocks.length > 0}}">
+            <view class="card verdict-card">
+                <view class="verdict-head">
+                    <text class="verdict-crown">◆</text>
+                    <text class="verdict-label">明日操作核心结论</text>
+                    <text class="verdict-date" wx:if="{{reportUpdatedAt}}">{{reportUpdatedAt}}</text>
+                </view>
+                <view class="verdict-body" wx:if="{{reportHighlights.verdict}}">
+                    <text wx:for="{{reportHighlights.verdictSegments}}" wx:for-item="seg" wx:key="k" class="{{seg.bold ? 'seg-bold' : ''}} {{seg.color ? 'seg-' + seg.color : ''}} {{seg.kind ? 'seg-' + seg.kind : ''}}">{{seg.text}}</text>
+                </view>
+                <view class="verdict-body" wx:else>{{reportTitle}}</view>
+                <view class="verdict-metrics" wx:if="{{reportHighlights.position}}">
+                    <view class="metric">
+                        <text class="metric-value metric-position">{{reportHighlights.position}}</text>
+                        <text class="metric-label">仓位倾向</text>
+                    </view>
+                </view>
+            </view>
+
+            <view class="card report-card">
+                <view class="report-title-row">
+                    <text class="section-title">{{reportTitle}}</text>
+                </view>
+
+                <view class="meta-fold" wx:if="{{reportMeta.length > 0}}">
+                    <view class="meta-fold-head" bindtap="toggleReportMeta">
+                        <text class="meta-fold-label">持仓与分析时点</text>
+                        <text class="meta-fold-arrow {{reportMetaOpen ? 'open' : ''}}">▾</text>
+                    </view>
+                    <view class="meta-fold-body" wx:if="{{reportMetaOpen}}">
+                        <view class="meta-line" wx:for="{{reportMeta}}" wx:key="k">
+                            <text wx:for="{{item.segments}}" wx:for-item="seg" wx:key="k" class="{{seg.bold ? 'meta-key' : 'meta-value'}}">{{seg.text}}</text>
+                        </view>
+                    </view>
+                </view>
+
+                <block wx:for="{{reportBlocks}}" wx:key="k">
+                    <view class="block-divider" wx:if="{{item.type === 'divider'}}"></view>
+                    <view class="block-h2" wx:elif="{{item.type === 'h2'}}">
+                        <text class="block-h2-bar"></text>
+                        <text class="block-h2-text">{{item.text}}</text>
+                    </view>
+                    <view class="block-h3" wx:elif="{{item.type === 'h3'}}">
+                        <text class="block-h3-dot"></text>
+                        <text class="block-h3-text">{{item.text}}</text>
+                    </view>
+                    <view class="block-p" wx:elif="{{item.type === 'p'}}">
+                        <text wx:for="{{item.segments}}" wx:for-item="seg" wx:key="k" class="{{seg.bold ? 'seg-bold' : ''}} {{seg.color ? 'seg-' + seg.color : ''}} {{seg.kind ? 'seg-' + seg.kind : ''}}">{{seg.text}}</text>
+                    </view>
+                    <view class="block-li" wx:elif="{{item.type === 'li'}}">
+                        <text class="li-bullet">•</text>
+                        <view class="li-content">
+                            <text wx:for="{{item.segments}}" wx:for-item="seg" wx:key="k" class="{{seg.bold ? 'seg-bold' : ''}} {{seg.color ? 'seg-' + seg.color : ''}} {{seg.kind ? 'seg-' + seg.kind : ''}}">{{seg.text}}</text>
+                        </view>
+                    </view>
+                    <view class="block-table" wx:elif="{{item.type === 'table'}}">
+                        <view class="table-row table-head">
+                            <view class="table-cell" wx:for="{{item.headers}}" wx:for-item="cell" wx:for-index="hi" wx:key="k" style="width:{{item.widths[hi]}}%">
+                                <text wx:for="{{cell.segments}}" wx:for-item="seg" wx:key="k" class="{{seg.bold ? 'seg-bold' : ''}}">{{seg.text}}</text>
+                            </view>
+                        </view>
+                        <view class="table-row {{ri % 2 === 1 ? 'table-zebra' : ''}}" wx:for="{{item.rows}}" wx:for-item="row" wx:for-index="ri" wx:key="k">
+                            <view class="table-cell {{cell.isAction ? 'table-cell-action' : ''}} {{cell.isDirection ? 'table-cell-direction' : ''}}" wx:for="{{row.cells}}" wx:for-item="cell" wx:for-index="ci" wx:key="k" style="width:{{item.widths[ci]}}%">
+                                <block wx:if="{{cell.isDirection}}">
+                                    <view class="dir-line {{line.kind === 'name' ? 'dir-name' : 'dir-stocks'}}" wx:for="{{cell.dirLines}}" wx:for-item="line" wx:key="k">{{line.text}}</view>
+                                </block>
+                                <block wx:else>
+                                        <text wx:for="{{cell.segments}}" wx:for-item="seg" wx:key="k" class="{{seg.bold ? 'seg-bold' : ''}} {{seg.color ? 'seg-' + seg.color : ''}} {{seg.kind ? 'seg-' + seg.kind : ''}}">{{seg.text}}</text>
+                                    </block>
+                            </view>
+                        </view>
+                    </view>
+                </block>
+
+                <text class="disclaimer">本内容由 AI 生成，仅供个人研究参考，不构成投资建议。</text>
+            </view>
+        </block>
+    </block>
+</view>

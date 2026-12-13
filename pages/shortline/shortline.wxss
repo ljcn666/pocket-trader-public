@@ -1,0 +1,847 @@
+page {
+    overflow-x: hidden;
+}
+
+.page {
+    padding: 24rpx 24rpx 60rpx;
+}
+
+/* 顶部说明 */
+.intro-card {
+    background: linear-gradient(135deg, #f0f3ff 0%, #f7f2ff 100%);
+    border: 1rpx solid #e6e9ff;
+    border-radius: 16rpx;
+    padding: 24rpx 26rpx;
+    margin-bottom: 20rpx;
+}
+
+.intro-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.intro-title {
+    font-size: 32rpx;
+    font-weight: 700;
+    color: #232a3d;
+}
+
+.intro-badge {
+    font-size: 20rpx;
+    color: #5a5fbf;
+    background: #ffffff;
+    border: 1rpx solid #dcdffa;
+    border-radius: 999rpx;
+    padding: 6rpx 16rpx;
+}
+
+.intro-desc {
+    display: block;
+    font-size: 23rpx;
+    color: #7c8194;
+    margin-top: 10rpx;
+}
+
+.intro-time {
+    display: block;
+    font-size: 20rpx;
+    color: #a0a5b5;
+    margin-top: 8rpx;
+}
+
+/* 报告头部 */
+.hero-card {
+    background: linear-gradient(140deg, #1e2a4a 0%, #2d3b63 55%, #3a3266 100%);
+    border-radius: 18rpx;
+    padding: 30rpx 28rpx 24rpx;
+    margin-bottom: 20rpx;
+    box-shadow: 0 8rpx 24rpx rgba(30, 42, 74, 0.18);
+}
+
+.hero-head {
+    display: flex;
+    align-items: center;
+}
+
+.hero-icon {
+    width: 68rpx;
+    height: 68rpx;
+    border-radius: 18rpx;
+    background: rgba(255, 255, 255, 0.14);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36rpx;
+    margin-right: 20rpx;
+    flex-shrink: 0;
+}
+
+.hero-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.hero-title {
+    display: block;
+    font-size: 36rpx;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.35;
+    letter-spacing: 1rpx;
+}
+
+.hero-date {
+    display: inline-block;
+    font-size: 22rpx;
+    color: #c8d2f0;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 999rpx;
+    padding: 6rpx 16rpx;
+    margin-top: 12rpx;
+}
+
+.meta-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12rpx;
+    margin-top: 24rpx;
+    padding-top: 20rpx;
+    border-top: 1rpx solid rgba(255, 255, 255, 0.12);
+}
+
+.meta-item {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1rpx solid rgba(255, 255, 255, 0.08);
+    border-radius: 10rpx;
+    padding: 10rpx 14rpx;
+    max-width: 100%;
+}
+
+.meta-label {
+    display: block;
+    font-size: 19rpx;
+    color: #aebbe0;
+    margin-bottom: 4rpx;
+}
+
+.meta-value {
+    display: block;
+    font-size: 22rpx;
+    color: #ffffff;
+    line-height: 1.5;
+    word-break: break-all;
+}
+
+/* 可视化卡片：市场温度计 / 连板梯队 */
+.viz-card {
+    padding: 22rpx 22rpx 20rpx;
+    margin-bottom: 16rpx;
+}
+
+.viz-head {
+    display: flex;
+    align-items: center;
+    margin-bottom: 18rpx;
+}
+
+.viz-icon {
+    font-size: 30rpx;
+    margin-right: 10rpx;
+}
+
+.viz-title {
+    font-size: 28rpx;
+    font-weight: 700;
+    color: #232a3d;
+}
+
+.viz-note {
+    margin-left: auto;
+    font-size: 19rpx;
+    color: #a0a5b5;
+}
+
+.index-grid {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.index-item {
+    width: calc(25% - 10rpx);
+    box-sizing: border-box;
+    background: linear-gradient(160deg, #f8f9fc, #f2f4fa);
+    border: 1rpx solid #edeff5;
+    border-radius: 12rpx;
+    padding: 14rpx 8rpx;
+    margin-right: 8rpx;
+    margin-bottom: 10rpx;
+    text-align: center;
+}
+
+.index-name {
+    display: block;
+    font-size: 20rpx;
+    color: #797f8d;
+    margin-bottom: 6rpx;
+}
+
+.index-pct {
+    display: block;
+    font-size: 28rpx;
+    font-weight: 700;
+    color: #2d3340;
+    line-height: 1.2;
+}
+
+.index-pct.up {
+    color: #e04040;
+}
+
+.index-pct.down {
+    color: #16a06a;
+}
+
+.index-point {
+    display: block;
+    font-size: 18rpx;
+    color: #a0a5b5;
+    margin-top: 4rpx;
+}
+
+.breadth-block {
+    margin-top: 14rpx;
+}
+
+.breadth-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10rpx;
+}
+
+.breadth-title {
+    font-size: 23rpx;
+    font-weight: 600;
+    color: #3d4453;
+}
+
+.breadth-legend {
+    display: flex;
+    align-items: center;
+    font-size: 20rpx;
+    color: #7c8290;
+}
+
+.legend-dot {
+    width: 12rpx;
+    height: 12rpx;
+    border-radius: 50%;
+    margin-right: 6rpx;
+    margin-left: 14rpx;
+}
+
+.legend-dot:first-child {
+    margin-left: 0;
+}
+
+.up-dot {
+    background: #e04040;
+}
+
+.down-dot {
+    background: #16a06a;
+}
+
+.breadth-bar {
+    display: flex;
+    height: 14rpx;
+    border-radius: 999rpx;
+    overflow: hidden;
+    background: #eef0f4;
+}
+
+.breadth-up {
+    background: linear-gradient(90deg, #f28b8b, #e04040);
+}
+
+.breadth-down {
+    background: linear-gradient(90deg, #16a06a, #5cc39a);
+}
+
+.stat-strip {
+    display: flex;
+    margin-top: 18rpx;
+    padding-top: 16rpx;
+    border-top: 1rpx solid #f0f1f5;
+}
+
+.stat-cell {
+    flex: 1;
+    min-width: 0;
+    padding: 0 8rpx;
+    border-right: 1rpx solid #f0f1f5;
+}
+
+.stat-cell:last-child {
+    border-right: none;
+}
+
+.stat-label {
+    display: block;
+    font-size: 19rpx;
+    color: #969ca8;
+    margin-bottom: 6rpx;
+}
+
+.stat-value {
+    display: block;
+    font-size: 26rpx;
+    font-weight: 700;
+    color: #2d3340;
+    line-height: 1.3;
+}
+
+.stat-value .up {
+    color: #e04040;
+}
+
+.stat-value .down {
+    color: #16a06a;
+}
+
+.stat-sub {
+    display: block;
+    font-size: 18rpx;
+    color: #a5aab5;
+    margin-top: 4rpx;
+}
+
+.viz-alt {
+    display: block;
+    font-size: 19rpx;
+    color: #a0a5b5;
+    line-height: 1.6;
+    margin-top: 14rpx;
+}
+
+/* 连板梯队条形图 */
+.ladder-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12rpx;
+}
+
+.ladder-label {
+    width: 70rpx;
+    flex-shrink: 0;
+    font-size: 22rpx;
+    color: #5a606b;
+    font-weight: 600;
+}
+
+.ladder-track {
+    flex: 1;
+    height: 20rpx;
+    background: #f1f3f7;
+    border-radius: 6rpx;
+    overflow: hidden;
+    margin-right: 12rpx;
+}
+
+.ladder-fill {
+    height: 100%;
+    border-radius: 6rpx;
+    background: linear-gradient(90deg, #a9b8ec, #7189d8);
+}
+
+.ladder-fill.hot {
+    background: linear-gradient(90deg, #f28b8b, #e04040);
+}
+
+.ladder-count {
+    width: 76rpx;
+    flex-shrink: 0;
+    text-align: right;
+    font-size: 22rpx;
+    color: #7c8290;
+}
+
+.ladder-count.hot {
+    color: #e04040;
+    font-weight: 700;
+}
+
+.ladder-summary {
+    display: flex;
+    margin-top: 18rpx;
+}
+
+.ladder-chip {
+    flex: 1;
+    min-width: 0;
+    background: #f7f8fb;
+    border: 1rpx solid #f0f1f5;
+    border-radius: 10rpx;
+    padding: 12rpx 14rpx;
+    margin-right: 12rpx;
+}
+
+.ladder-chip:last-child {
+    margin-right: 0;
+}
+
+.chip-label {
+    display: block;
+    font-size: 19rpx;
+    color: #969ca8;
+    margin-bottom: 6rpx;
+}
+
+.chip-value {
+    display: block;
+    font-size: 26rpx;
+    font-weight: 700;
+    color: #2d3340;
+}
+
+.chip-sub {
+    display: block;
+    font-size: 18rpx;
+    color: #a5aab5;
+    margin-top: 4rpx;
+}
+
+.ladder-conclusion {
+    display: flex;
+    align-items: center;
+    margin-top: 16rpx;
+    padding: 12rpx 14rpx;
+    background: linear-gradient(135deg, #fff5f5, #fff9f2);
+    border: 1rpx solid #ffe4e0;
+    border-radius: 10rpx;
+    font-size: 23rpx;
+    color: #b04343;
+    font-weight: 600;
+}
+
+.conclusion-mark {
+    margin-right: 10rpx;
+    font-size: 24rpx;
+}
+
+/* 章节标题 */
+.section-head {
+    display: flex;
+    align-items: center;
+    margin: 28rpx 4rpx 16rpx;
+}
+
+.section-no {
+    min-width: 46rpx;
+    height: 46rpx;
+    padding: 0 10rpx;
+    box-sizing: border-box;
+    border-radius: 12rpx;
+    background: linear-gradient(135deg, #e94a4a, #c93636);
+    color: #ffffff;
+    font-size: 24rpx;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 14rpx;
+    box-shadow: 0 4rpx 10rpx rgba(220, 64, 64, 0.2);
+}
+
+.section-title {
+    font-size: 32rpx;
+    font-weight: 700;
+    color: #1f2329;
+    line-height: 1.4;
+}
+
+.subhead {
+    display: flex;
+    align-items: center;
+    margin: 24rpx 4rpx 12rpx;
+}
+
+.subhead-bar {
+    width: 6rpx;
+    height: 30rpx;
+    border-radius: 4rpx;
+    background: #5a72d8;
+    margin-right: 12rpx;
+}
+
+.subhead-text {
+    font-size: 27rpx;
+    font-weight: 600;
+    color: #3d4453;
+}
+
+/* 段落 */
+.text-card {
+    margin-bottom: 14rpx;
+}
+
+.para {
+    font-size: 26rpx;
+    color: #4e535b;
+    line-height: 1.8;
+}
+
+.bold {
+    font-weight: 700;
+    color: #1f2329;
+}
+
+/* 正文关键片段着色：A 股习惯红涨绿跌（须在 .bold 之后，覆盖其黑色） */
+.seg-up {
+    color: #c0392b;
+    font-weight: 700;
+}
+
+.seg-down {
+    color: #1e8449;
+    font-weight: 700;
+}
+
+.seg-num {
+    color: #c0392b;
+    font-weight: 700;
+}
+
+.seg-logic {
+    color: #2b5fa8;
+    font-weight: 700;
+}
+
+.seg-risk {
+    color: #c07a0a;
+    font-weight: 700;
+}
+
+/* 表格 */
+.table-card {
+    padding: 18rpx 16rpx 16rpx;
+    margin-bottom: 14rpx;
+    overflow: hidden;
+}
+
+.tbl {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.tbl-row {
+    display: flex;
+    flex-direction: row;
+    border-bottom: 1rpx solid #f0f1f4;
+}
+
+.tbl-head {
+    background: #f3f5fa;
+    border-radius: 8rpx 8rpx 0 0;
+}
+
+.tbl-alt {
+    background: #fafbfc;
+}
+
+.tbl-cell {
+    flex-shrink: 0;
+    box-sizing: border-box;
+    padding: 14rpx 12rpx;
+    font-size: 21rpx;
+    color: #5a606b;
+    line-height: 1.55;
+    word-break: break-all;
+    border-right: 1rpx solid #f2f3f6;
+}
+
+.tbl-head .tbl-cell {
+    font-weight: 700;
+    color: #3d4453;
+    font-size: 22rpx;
+}
+
+.tbl-cell.tbl-first {
+    color: #2d3340;
+    font-weight: 600;
+}
+
+/* 有序列表卡片 */
+.list-card {
+    padding: 8rpx 20rpx;
+    margin-bottom: 14rpx;
+}
+
+.list-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 18rpx 0;
+    border-bottom: 1rpx solid #f2f3f6;
+}
+
+.list-item:last-child {
+    border-bottom: none;
+}
+
+.list-no {
+    width: 40rpx;
+    height: 40rpx;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f0f3ff, #e8ebff);
+    color: #5566c8;
+    font-size: 22rpx;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-right: 16rpx;
+    margin-top: 2rpx;
+}
+
+.list-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.list-body {
+    font-size: 26rpx;
+    color: #4e535b;
+    line-height: 1.8;
+}
+
+/* 证伪与退出纪律：每条推荐自带论点推翻条件与退出规则，避免只讲多头逻辑 */
+.exit-plan {
+    margin-top: 14rpx;
+    padding: 12rpx 14rpx;
+    background: #f8f9fc;
+    border-radius: 10rpx;
+    border-left: 4rpx solid #c0392b;
+}
+
+.exit-title {
+    font-size: 22rpx;
+    color: #9c4221;
+    font-weight: 700;
+    margin-bottom: 8rpx;
+}
+
+.exit-row {
+    display: flex;
+    align-items: flex-start;
+    margin-top: 6rpx;
+}
+
+.exit-label {
+    flex-shrink: 0;
+    font-size: 21rpx;
+    font-weight: 700;
+    padding: 2rpx 8rpx;
+    border-radius: 6rpx;
+    margin-right: 10rpx;
+    color: #6b7280;
+    background: #eceff4;
+}
+
+.exit-label.falsify {
+    color: #9c4221;
+    background: #fbeae5;
+}
+
+.exit-label.stop {
+    color: #c0392b;
+    background: #fdece8;
+}
+
+.exit-label.period {
+    color: #2b6cb0;
+    background: #e8f1fb;
+}
+
+.exit-label.alternative {
+    color: #6b46c1;
+    background: #f1ebfb;
+}
+
+.exit-value {
+    flex: 1;
+    min-width: 0;
+    font-size: 23rpx;
+    color: #434952;
+    line-height: 1.65;
+}
+
+.exit-value.stop {
+    color: #c0392b;
+    font-weight: 700;
+}
+
+.exit-value.alternative {
+    color: #5a4494;
+}
+
+/* 分隔线与信源 */
+.divider {
+    height: 1rpx;
+    background: #e8eaee;
+    margin: 26rpx 8rpx 20rpx;
+}
+
+/* 资金跷跷板：时间轴卡片，红涨绿跌遵循 A 股习惯 */
+.seesaw-card {
+    padding: 26rpx 28rpx 22rpx;
+}
+.seesaw-card-head {
+    display: flex;
+    align-items: center;
+    font-size: 28rpx;
+    font-weight: 700;
+    color: #1f2329;
+    padding-bottom: 18rpx;
+    border-bottom: 1rpx solid #eef0f3;
+}
+.seesaw-card-icon {
+    font-size: 32rpx;
+    color: #6b46c1;
+    margin-right: 12rpx;
+    line-height: 1;
+}
+.seesaw-row {
+    position: relative;
+    padding: 20rpx 0 20rpx 32rpx;
+    margin-top: 18rpx;
+    background: #fafbfc;
+    border: 1rpx solid #eef0f3;
+    border-radius: 12rpx;
+}
+.seesaw-row::before {
+    content: '';
+    position: absolute;
+    left: 13rpx;
+    top: 26rpx;
+    width: 14rpx;
+    height: 14rpx;
+    border-radius: 50%;
+    background: #7c5cbf;
+    border: 3rpx solid #ece5f8;
+}
+.seesaw-time {
+    display: inline-block;
+    font-size: 22rpx;
+    font-weight: 700;
+    color: #fff;
+    background: #4a3b73;
+    border-radius: 8rpx;
+    padding: 5rpx 16rpx;
+    margin-bottom: 12rpx;
+}
+.seesaw-side {
+    display: flex;
+    align-items: flex-start;
+    margin-top: 8rpx;
+}
+.seesaw-side-label {
+    flex: 0 0 auto;
+    font-size: 20rpx;
+    font-weight: 700;
+    line-height: 1.7;
+    padding: 2rpx 12rpx;
+    border-radius: 6rpx;
+    margin-right: 14rpx;
+    white-space: nowrap;
+}
+.seesaw-side.up .seesaw-side-label {
+    color: #c0392b;
+    background: #fdecea;
+}
+.seesaw-side.down .seesaw-side-label {
+    color: #1e8449;
+    background: #e8f6ee;
+}
+.seesaw-side-text {
+    flex: 1;
+    min-width: 0;
+    font-size: 24rpx;
+    line-height: 1.75;
+    color: #2c3e50;
+}
+.seesaw-side.up .seesaw-side-text {
+    font-weight: 700;
+    color: #c0392b;
+}
+.seesaw-side.down .seesaw-side-text {
+    font-weight: 700;
+    color: #1e8449;
+}
+.seesaw-link {
+    font-size: 20rpx;
+    color: #9aa3ae;
+    margin: 6rpx 0 6rpx 6rpx;
+    padding-left: 16rpx;
+    border-left: 2rpx dashed #d8dce3;
+}
+.seesaw-meta {
+    display: flex;
+    align-items: flex-start;
+    margin-top: 10rpx;
+    padding: 10rpx 14rpx;
+    background: #eef4fb;
+    border-radius: 8rpx;
+}
+.seesaw-meta.logic {
+    background: #fdf7f2;
+}
+.seesaw-meta-tag {
+    flex: 0 0 auto;
+    font-size: 20rpx;
+    font-weight: 700;
+    color: #2c5282;
+    margin-right: 12rpx;
+    line-height: 1.7;
+}
+.seesaw-meta.logic .seesaw-meta-tag {
+    color: #9c4221;
+}
+.seesaw-meta-text {
+    flex: 1;
+    min-width: 0;
+    font-size: 23rpx;
+    color: #4e535b;
+    line-height: 1.7;
+}
+
+.source-card {
+    background: #f7f8fa;
+    box-shadow: none;
+}
+
+.source-label {
+    display: block;
+    font-size: 21rpx;
+    font-weight: 600;
+    color: #8a909e;
+    margin-bottom: 8rpx;
+}
+
+.source-text {
+    display: block;
+    font-size: 21rpx;
+    color: #7c8290;
+    line-height: 1.7;
+}
+
+.disclaimer {
+    display: block;
+    text-align: center;
+    font-size: 20rpx;
+    color: #b0b5be;
+    line-height: 1.6;
+    margin: 24rpx 12rpx 0;
+}

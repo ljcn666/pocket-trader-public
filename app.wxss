@@ -1,0 +1,230 @@
+page {
+    min-height: 100%;
+    background: #f5f6f8;
+    color: #1f2329;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+}
+
+button {
+    border-radius: 12rpx;
+}
+
+/* 通用容器 */
+.page {
+    padding: 24rpx 24rpx 48rpx;
+    box-sizing: border-box;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 20rpx;
+    padding: 28rpx;
+    margin-bottom: 24rpx;
+    box-shadow: 0 2rpx 12rpx rgba(31, 35, 41, 0.04);
+}
+
+.card-title {
+    font-size: 32rpx;
+    font-weight: 600;
+    color: #1f2329;
+    margin-bottom: 16rpx;
+    display: block;
+}
+
+.section-label {
+    font-size: 26rpx;
+    font-weight: 600;
+    color: #4e535b;
+    margin: 20rpx 0 12rpx;
+    display: block;
+}
+
+.muted {
+    font-size: 24rpx;
+    color: #8a9099;
+    line-height: 1.6;
+}
+
+/* 涨跌配色：A 股习惯 涨红跌绿 */
+.up { color: #c0392b; }
+.down { color: #1e8449; }
+.flat { color: #6b7280; }
+
+.badge {
+    display: inline-block;
+    font-size: 22rpx;
+    padding: 4rpx 14rpx;
+    border-radius: 999rpx;
+    margin-right: 12rpx;
+}
+
+.badge-good { background: #fdecea; color: #c0392b; }
+.badge-bad { background: #e8f5ee; color: #1e8449; }
+.badge-neutral { background: #eef0f3; color: #6b7280; }
+
+/* 表单 */
+.field-input {
+    width: 100%;
+    min-height: 80rpx;
+    background: #f7f8fa;
+    border-radius: 12rpx;
+    padding: 16rpx 20rpx;
+    font-size: 28rpx;
+    box-sizing: border-box;
+    margin-bottom: 16rpx;
+}
+
+.field-textarea {
+    width: 100%;
+    min-height: 180rpx;
+    background: #f7f8fa;
+    border-radius: 12rpx;
+    padding: 16rpx 20rpx;
+    font-size: 28rpx;
+    box-sizing: border-box;
+    line-height: 1.6;
+}
+
+.primary-button {
+    background: #c0392b;
+    color: #ffffff;
+    font-size: 28rpx;
+    border-radius: 12rpx;
+    padding: 10rpx 24rpx;
+}
+
+.primary-button[disabled] {
+    background: #e5b8b3;
+    color: #ffffff;
+}
+
+.secondary-button {
+    background: #ffffff;
+    color: #c0392b;
+    border: 1rpx solid #c0392b;
+    font-size: 28rpx;
+    border-radius: 12rpx;
+    padding: 10rpx 24rpx;
+}
+
+.ghost-button {
+    background: #f2f3f5;
+    color: #4e535b;
+    font-size: 26rpx;
+    border-radius: 12rpx;
+    padding: 8rpx 20rpx;
+}
+
+/* 状态 */
+.state-card {
+    background: #ffffff;
+    border-radius: 20rpx;
+    padding: 48rpx 28rpx;
+    text-align: center;
+    margin-bottom: 24rpx;
+}
+
+.state-title {
+    display: block;
+    font-size: 30rpx;
+    font-weight: 600;
+    margin-bottom: 12rpx;
+}
+
+.state-description {
+    display: block;
+    font-size: 24rpx;
+    color: #8a9099;
+    line-height: 1.6;
+    margin-bottom: 20rpx;
+}
+
+/* 数据加载失败提示：区别于"暂无数据"，明确引导用户排查域名/调试 */
+.state-card.error-state {
+    background: #fff7f6;
+    border: 1rpx solid #f5c6c0;
+}
+
+.state-card.error-state .state-title {
+    color: #c0392b;
+}
+
+.state-card.error-state .state-description {
+    color: #a0574f;
+    margin-bottom: 8rpx;
+}
+
+.error-text {
+    font-size: 24rpx;
+    color: #c0392b;
+    line-height: 1.6;
+    display: block;
+    margin-top: 12rpx;
+}
+
+/* 列表 */
+.list-item {
+    background: #ffffff;
+    border-radius: 16rpx;
+    padding: 24rpx;
+    margin-bottom: 16rpx;
+}
+
+.list-item-title {
+    font-size: 28rpx;
+    font-weight: 600;
+    line-height: 1.5;
+    display: block;
+}
+
+.list-item-meta {
+    font-size: 22rpx;
+    color: #8a9099;
+    margin-top: 10rpx;
+    display: block;
+}
+
+/* 报告正文 */
+.report-block {
+    font-size: 28rpx;
+    line-height: 1.75;
+    color: #33383f;
+    margin-bottom: 12rpx;
+    display: block;
+}
+
+.report-h2 {
+    font-size: 30rpx;
+    font-weight: 600;
+    color: #1f2329;
+    margin-top: 20rpx;
+    margin-bottom: 10rpx;
+    display: block;
+}
+
+.report-h3 {
+    font-size: 28rpx;
+    font-weight: 600;
+    color: #c0392b;
+    margin-top: 16rpx;
+    margin-bottom: 8rpx;
+    display: block;
+}
+
+.report-bullet {
+    font-size: 28rpx;
+    line-height: 1.7;
+    color: #33383f;
+    display: block;
+    margin-left: 16rpx;
+}
+
+.disclaimer {
+    font-size: 22rpx;
+    color: #8a9099;
+    line-height: 1.6;
+    margin-top: 24rpx;
+    padding-top: 20rpx;
+    border-top: 1rpx solid #eceef1;
+    display: block;
+}

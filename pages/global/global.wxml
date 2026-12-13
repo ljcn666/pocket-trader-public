@@ -1,0 +1,143 @@
+<view class="page">
+    <view class="state-card" wx:if="{{authState === 'checking'}}">
+        <view class="spinner"></view>
+        <text class="state-title">正在加载</text>
+    </view>
+
+    <view class="card" wx:elif="{{authState === 'signed-out'}}">
+        <text class="card-title">登录后查看外围分析</text>
+        <login-panel bind:signedin="onSignedIn" />
+    </view>
+
+    <block wx:else>
+        <!-- 顶部概览 -->
+        <view class="page-head">
+            <view class="head-row">
+                <text class="head-title">外围市场</text>
+                <view class="tag tag-live">美股收盘</view>
+            </view>
+            <view class="head-meta">
+                <text class="muted">指数与板块均由云端自动抓取 · 涨红跌绿</text>
+                <text class="update-time" wx:if="{{updatedAt}}">更新于 {{updatedAt}}</text>
+            </view>
+            <view class="snapshot-banner">
+                <text class="snapshot-badge">收盘</text>
+                <text class="snapshot-text">页面数据均为美股 {{tradingDate || '最近交易日'}} 收盘数据，非盘中实时行情</text>
+            </view>
+        </view>
+
+        <view class="state-card inline-state" wx:if="{{listLoading}}">
+            <view class="spinner"></view>
+            <text class="state-title">正在获取外围行情</text>
+        </view>
+
+        <view class="card" wx:if="{{error}}">
+            <text class="error-text">{{error}}</text>
+            <text class="muted">数据由云端定时任务自动采集，稍后会自动更新；下拉可手动刷新。</text>
+        </view>
+
+        <block wx:if="{{indices.length > 0}}">
+            <!-- 主要指数卡片 -->
+            <view class="card">
+                <view class="card-head">
+                    <text class="card-title">主要指数</text>
+                    <text class="card-note">美股 {{tradingDate || '最近交易日'}} 收盘 · 点位与涨跌幅</text>
+                </view>
+                <view class="index-grid">
+                    <view class="index-card" wx:for="{{indices}}" wx:key="name">
+                        <view class="index-top">
+                            <text class="index-icon">{{item.icon}}</text>
+                            <text class="index-name">{{item.name}}</text>
+                        </view>
+                        <text class="index-value">{{item.value}}</text>
+                        <text class="index-change {{item.isUp ? 'up' : 'down'}}">{{item.arrow}} {{item.changeText}}</text>
+                        <view class="bar-track">
+                            <view class="bar-fill {{item.isUp ? 'bar-up' : 'bar-down'}}" style="width:{{item.barWidth}}%;"></view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+
+            <!-- 指数涨跌柱状对比图：零轴居中，红涨向上、绿跌向下 -->
+            <view class="card">
+                <view class="card-head">
+                    <text class="card-title">指数涨跌对比</text>
+                    <text class="card-note">单位 % · 零轴居中</text>
+                </view>
+                <view class="column-chart">
+                    <view class="zero-line"></view>
+                    <view class="chart-col" wx:for="{{indices}}" wx:key="name">
+                        <view class="chart-half top">
+                            <view class="chart-bar up-bar" wx:if="{{item.isUp}}" style="height:{{item.columnHeight}}rpx;"></view>
+                        </view>
+                        <view class="chart-half bottom">
+                            <view class="chart-bar down-bar" wx:if="{{!item.isUp}}" style="height:{{item.columnHeight}}rpx;"></view>
+                        </view>
+                    </view>
+                </view>
+                <view class="chart-labels">
+                    <text class="chart-label" wx:for="{{indices}}" wx:key="name">{{item.short}}</text>
+                </view>
+            </view>
+        </block>
+
+        <block wx:if="{{sectors.length > 0}}">
+            <!-- 热门板块网格卡片 -->
+            <view class="card">
+                <view class="card-head">
+                    <text class="card-title">美股热门板块</text>
+                    <text class="card-note">美股 {{tradingDate || '最近交易日'}} 收盘涨跌</text>
+                </view>
+                <view class="sector-grid">
+                    <view class="sector-card" wx:for="{{sectors}}" wx:key="name">
+                        <view class="sector-line">
+                            <text class="sector-icon">{{item.icon}}</text>
+                            <text class="sector-name">{{item.name}}</text>
+                            <text class="sector-change {{item.isUp ? 'up' : 'down'}}">{{item.arrow}} {{item.changeText}}</text>
+                        </view>
+                        <view class="mini-track">
+                            <view class="mini-fill {{item.isUp ? 'bar-up' : 'bar-down'}}" style="width:{{item.barWidth}}%;"></view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+
+            <!-- 板块涨跌排行：以中轴为零点，红右绿左；可切换涨幅/跌幅 -->
+            <view class="card" id="rankCard">
+                <view class="card-head rank-head">
+                    <text class="card-title">板块涨跌排行</text>
+                    <view class="rank-tabs">
+                        <view class="rank-tab {{rankMode === 'up' ? 'tab-active tab-up' : ''}}" data-mode="up" bindtap="onRankModeChange">涨幅榜</view>
+                        <view class="rank-tab {{rankMode === 'down' ? 'tab-active tab-down' : ''}}" data-mode="down" bindtap="onRankModeChange">跌幅榜</view>
+                    </view>
+                </view>
+                <text class="rank-subnote">TOP 10 · 美股 {{tradingDate || '最近交易日'}} 收盘涨跌幅</text>
+                <view class="rank-row" wx:for="{{rankedSectors}}" wx:key="name">
+                    <text class="rank-name">{{item.name}}</text>
+                    <view class="rank-track">
+                        <view class="rank-zero"></view>
+                        <view class="rank-fill up-fill" wx:if="{{item.isUp}}" style="left:50%;width:{{item.rankWidth}}%;"></view>
+                        <view class="rank-fill down-fill" wx:else style="right:50%;width:{{item.rankWidth}}%;"></view>
+                    </view>
+                    <text class="rank-value {{item.isUp ? 'up' : 'down'}}">{{item.changeText}}</text>
+                </view>
+                <view class="rank-empty" wx:if="{{rankedSectors.length === 0}}">{{rankMode === 'down' ? '暂无下跌板块' : '暂无上涨板块'}}</view>
+            </view>
+        </block>
+
+        <!-- AI 影响分析：同样由云端自动生成 -->
+        <view class="card" wx:if="{{reportBlocks.length > 0}}">
+            <view class="card-head">
+                <text class="card-title">{{reportTitle}}</text>
+                <view class="report-mode-tag {{rankMode === 'down' ? 'tag-down' : 'tag-up'}}">{{rankMode === 'down' ? '跌幅榜 · 利空传导' : '涨幅榜 · 利好传导'}}</view>
+            </view>
+            <text class="card-note" wx:if="{{reportSource}}">{{reportSource}}</text>
+            <block wx:for="{{reportBlocks}}" wx:key="index">
+                <text class="report-h2" wx:if="{{item.type === 'h2'}}">{{item.text}}</text>
+                <text class="report-h3" wx:elif="{{item.type === 'h3'}}">{{item.text}}</text>
+                <text class="report-bullet" wx:elif="{{item.type === 'li'}}">• {{item.text}}</text>
+                <text class="report-block" wx:else>{{item.text}}</text>
+            </block>
+        </view>
+    </block>
+</view>

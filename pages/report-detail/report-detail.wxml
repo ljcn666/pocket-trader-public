@@ -1,0 +1,35 @@
+<view class="page">
+    <view class="state-card" wx:if="{{authState === 'checking'}}">
+        <view class="spinner"></view>
+        <text class="state-title">正在加载</text>
+    </view>
+
+    <view class="card" wx:elif="{{authState === 'signed-out'}}">
+        <text class="card-title">登录后查看报告</text>
+        <login-panel bind:signedin="onSignedIn" />
+    </view>
+
+    <block wx:else>
+        <view class="state-card" wx:if="{{loading}}">
+            <text class="state-title">加载中…</text>
+        </view>
+
+        <view class="state-card" wx:elif="{{error}}">
+            <text class="state-title">加载失败</text>
+            <text class="state-description">{{error}}</text>
+        </view>
+
+        <view class="card" wx:elif="{{report}}">
+            <text class="card-title">{{report.title}}</text>
+            <text class="list-item-meta">{{report.created_at}}</text>
+            <view class="divider"></view>
+            <block wx:for="{{blocks}}" wx:key="index">
+                <text class="report-h2" wx:if="{{item.type === 'h2'}}">{{item.text}}</text>
+                <text class="report-h3" wx:elif="{{item.type === 'h3'}}">{{item.text}}</text>
+                <text class="report-bullet" wx:elif="{{item.type === 'li'}}">• {{item.text}}</text>
+                <text class="report-block" wx:else>{{item.text}}</text>
+            </block>
+            <text class="disclaimer">本内容由 AI 生成，仅供个人研究参考，不构成投资建议。</text>
+        </view>
+    </block>
+</view>

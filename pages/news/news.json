@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "消息推送",
+  "usingComponents": {
+    "login-panel": "../../components/login-panel/login-panel",
+    "back-bar": "../../components/back-bar/back-bar"
+  }
+}

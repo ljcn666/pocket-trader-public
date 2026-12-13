@@ -1,0 +1,254 @@
+.login-shell {
+    padding: 8rpx 0 4rpx;
+}
+
+/* ===== 第一步：选择登录方式 ===== */
+.choose-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16rpx 0 40rpx;
+}
+
+.choose-icon {
+    width: 112rpx;
+    height: 112rpx;
+    line-height: 112rpx;
+    text-align: center;
+    font-size: 52rpx;
+    background: linear-gradient(135deg, #fff1f0, #fde8e6);
+    border-radius: 50%;
+    margin-bottom: 24rpx;
+}
+
+.choose-title {
+    font-size: 34rpx;
+    font-weight: 700;
+    color: #1f2329;
+}
+
+.choose-sub {
+    margin-top: 14rpx;
+    font-size: 24rpx;
+    line-height: 1.6;
+    color: #8a94a6;
+    text-align: center;
+}
+
+.method-card {
+    display: flex;
+    align-items: center;
+    padding: 28rpx 28rpx;
+    margin-bottom: 20rpx;
+    border-radius: 20rpx;
+    box-shadow: 0 4rpx 16rpx rgba(31, 35, 41, 0.05);
+}
+
+.method-wechat {
+    background: #f2fbf5;
+    border: 2rpx solid #d8f0e0;
+}
+
+.method-email {
+    background: #f3f6ff;
+    border: 2rpx solid #dde6ff;
+}
+
+.method-icon {
+    width: 84rpx;
+    height: 84rpx;
+    line-height: 84rpx;
+    text-align: center;
+    font-size: 40rpx;
+    border-radius: 20rpx;
+    flex-shrink: 0;
+}
+
+.wechat-icon {
+    background: #e4f7ea;
+}
+
+.email-icon {
+    background: #e6edff;
+}
+
+.method-main {
+    flex: 1;
+    margin-left: 22rpx;
+    display: flex;
+    flex-direction: column;
+}
+
+.method-title {
+    font-size: 30rpx;
+    font-weight: 600;
+    color: #1f2329;
+}
+
+.method-desc {
+    margin-top: 8rpx;
+    font-size: 22rpx;
+    color: #8a94a6;
+}
+
+.method-arrow {
+    font-size: 44rpx;
+    color: #b9c0cc;
+    margin-left: 12rpx;
+}
+
+/* ===== 第二步：子页面通用 ===== */
+.sub-head {
+    display: flex;
+    align-items: center;
+    margin-bottom: 32rpx;
+}
+
+.back-button {
+    width: 56rpx;
+    height: 56rpx;
+    border-radius: 50%;
+    background: #f0f2f7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 20rpx;
+}
+
+.back-arrow {
+    font-size: 40rpx;
+    line-height: 1;
+    color: #4a5261;
+    margin-top: -4rpx;
+}
+
+.sub-title {
+    font-size: 32rpx;
+    font-weight: 600;
+    color: #1f2329;
+}
+
+.sub-illustration {
+    width: 128rpx;
+    height: 128rpx;
+    line-height: 128rpx;
+    text-align: center;
+    font-size: 60rpx;
+    border-radius: 50%;
+    margin: 20rpx auto 24rpx;
+}
+
+.wechat-illu {
+    background: #e4f7ea;
+}
+
+.sub-lead {
+    display: block;
+    text-align: center;
+    font-size: 34rpx;
+    font-weight: 700;
+    color: #1f2329;
+}
+
+.sub-hint {
+    display: block;
+    text-align: center;
+    font-size: 24rpx;
+    line-height: 1.6;
+    color: #8a94a6;
+    margin: 14rpx 0 36rpx;
+}
+
+.email-lead {
+    text-align: left;
+}
+
+/* ===== 表单 ===== */
+.login-input {
+    height: 84rpx;
+    padding: 0 24rpx;
+    margin-top: 20rpx;
+    font-size: 28rpx;
+    color: #1f2329;
+    background: #f4f6fb;
+    border-radius: 16rpx;
+}
+
+.login-placeholder {
+    color: #a8b1c0;
+}
+
+.login-row {
+    display: flex;
+    align-items: center;
+}
+
+.login-code {
+    flex: 1;
+}
+
+.login-send {
+    flex-shrink: 0;
+    margin: 20rpx 0 0 20rpx;
+    padding: 0 24rpx;
+    height: 84rpx;
+    line-height: 84rpx;
+    font-size: 26rpx;
+    color: #3b6ef5;
+    background: #e8efff;
+    border-radius: 16rpx;
+}
+
+.login-send-disabled {
+    color: #a8b1c0;
+    background: #f4f6fb;
+}
+
+/* ===== 按钮 ===== */
+.primary-button {
+    width: 100%;
+    margin-top: 36rpx;
+    height: 88rpx;
+    line-height: 88rpx;
+    font-size: 30rpx;
+    font-weight: 600;
+    color: #ffffff;
+    border-radius: 18rpx;
+}
+
+.primary-button::after {
+    border: none;
+}
+
+.btn-wechat {
+    background: #07c160;
+}
+
+.btn-email {
+    background: #3b6ef5;
+}
+
+/* ===== 提示 ===== */
+.notice {
+    display: block;
+    text-align: center;
+    margin-top: 24rpx;
+    font-size: 22rpx;
+    line-height: 1.6;
+    color: #a8b1c0;
+}
+
+.login-tip {
+    display: block;
+    margin-top: 20rpx;
+    font-size: 24rpx;
+    color: #17a673;
+}
+
+.login-error {
+    display: block;
+    margin-top: 20rpx;
+    font-size: 24rpx;
+    line-height: 1.5;
+    color: #e5484d;
+}

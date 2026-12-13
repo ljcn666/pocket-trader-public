@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "外围涨跌",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "login-panel": "../../components/login-panel/login-panel"
+  }
+}

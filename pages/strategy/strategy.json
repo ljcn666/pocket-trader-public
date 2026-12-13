@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "操作策略",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "login-panel": "../../components/login-panel/login-panel",
+    "back-bar": "../../components/back-bar/back-bar"
+  }
+}
