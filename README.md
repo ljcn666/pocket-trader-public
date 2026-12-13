@@ -16,14 +16,9 @@
 
 ## 截图
 
-截图位于 `docs/screenshots/`：
+本地公开版目录中保留了 4 张预览截图，路径为 `docs/screenshots/`。
 
-```text
-docs/screenshots/_preview_part1.png
-docs/screenshots/_preview_part2.png
-docs/screenshots/_preview_part3.png
-docs/screenshots/_preview_part4.png
-```
+本次通过 GitHub 连接器推送的内容不包含二进制图片。如需展示截图，可以在 GitHub 网页手动上传，或后续改用 `git push` 补传。
 
 ## 目录结构
 
